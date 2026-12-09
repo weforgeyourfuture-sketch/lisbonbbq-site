@@ -25,7 +25,6 @@ const IMG = '/images/workshop';
 // o PostHog, nas duas línguas, para os dados ficarem comparáveis; o `en` é só o
 // que a pessoa vê.
 const SLOTS = [
-  { value: 'Sexta ao fim da tarde', pt: 'Sexta ao fim da tarde', en: 'Friday early evening' },
   { value: 'Sábado', pt: 'Sábado', en: 'Saturday' },
   { value: 'Domingo', pt: 'Domingo', en: 'Sunday' },
   { value: 'Tanto faz', pt: 'Tanto faz', en: 'Any day works' },
@@ -1371,13 +1370,23 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
           </div>
 
           <div id="voucher-form" className="bg-bbq-cream text-bbq-black border-4 border-bbq-yellow p-6 sm:p-8 flex flex-col gap-6 scroll-mt-24" style={{ boxShadow: '10px 10px 0 0 #d91a2a' }}>
-            <div className="flex gap-5 items-center flex-wrap">
-              <img src={GIFT_IMG} alt={c.giftAlt} width={600} height={625} loading="lazy" className="w-28 sm:w-36 h-auto flex-none" />
-              <div className="flex flex-col gap-2 flex-1 min-w-[12rem]">
+            {!giftOpen ? (
+              /* Antes do clique: a giftbox em grande e o botão. No clique, o formulário ocupa o lugar da imagem. */
+              <>
+                <img src={GIFT_IMG} alt={c.giftAlt} width={600} height={625} loading="lazy" className="w-full max-w-[26rem] h-auto mx-auto block" />
+                <div className="flex flex-col gap-2 items-center text-center">
+                  <span className="bg-bbq-red text-white px-3 py-1 font-black text-xs tracking-[0.1em] uppercase">{c.calGiftTag}</span>
+                  <span className="text-2xl sm:text-3xl leading-tight font-black uppercase tracking-tight">{c.voucherLine(c.money(GIFT_PRICE))}</span>
+                </div>
+                <Btn variant="dark" onClick={() => openGift('voucher_box')} className="w-full" style={{ boxShadow: '4px 4px 0 0 #d91a2a' }}>{c.modeGift}</Btn>
+              </>
+            ) : (
+              <div className="flex flex-col gap-2">
                 <span className="self-start bg-bbq-red text-white px-3 py-1 font-black text-xs tracking-[0.1em] uppercase">{c.calGiftTag}</span>
                 <span className="text-2xl sm:text-3xl leading-tight font-black uppercase tracking-tight">{c.voucherLine(c.money(GIFT_PRICE))}</span>
               </div>
-            </div>
+            )}
+            {giftOpen && <>
             {giftReturn === 'cancelada' && !giftDone && (
               <p role="status" className="m-0 px-4 py-3 border-4 border-bbq-red font-bold leading-snug">{c.giftCancelled}</p>
             )}
@@ -1401,10 +1410,6 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
                 <label className="flex flex-col gap-2">
                   <span className="font-black text-sm tracking-[0.1em] uppercase">{c.gRecipient}</span>
                   <input className={inputCls} type="text" placeholder={c.gRecipientPh} value={gift.recipientName} onChange={(e) => setG('recipientName')(e.target.value)} />
-                </label>
-                <label className="flex flex-col gap-2">
-                  <span className="font-black text-sm tracking-[0.1em] uppercase">{c.gMessage}</span>
-                  <textarea className={`${inputCls} min-h-[96px] text-lg`} maxLength={300} placeholder={c.gMessagePh} value={gift.message} onChange={(e) => setG('message')(e.target.value)} />
                 </label>
                 <div className="grid gap-5" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(14rem, 100%), 1fr))' }}>
                   <label className="flex flex-col gap-2">
@@ -1433,6 +1438,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
                 <p className="m-0 text-sm leading-normal text-bbq-black/70">{c.gNote}</p>
               </form>
             )}
+            </>}
           </div>
         </div>
       </section>
