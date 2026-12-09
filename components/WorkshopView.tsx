@@ -52,7 +52,7 @@ const COPY = {
     heroBadge: 'Workshop de churrasco · Lisboa',
     heroAlt: 'Quatro homens à volta de uma grelha a carvão ao fim da tarde, com um pitmaster a explicar',
     h1: 'Nunca mais erres o ponto da carne.',
-    h1Lines: ['Nunca mais', 'erres o ponto', 'da carne.'],
+    h1Lines: ['Nunca mais', 'erres o', 'ponto da', 'carne.'],
     heroP: 'Três horas à volta da grelha, com um pitmaster ao teu lado. No fim, sentas-te à mesa longa a comer o que grelhaste com a malta.',
     ctaNotify: 'Avisem-me das próximas datas',
     ctaGift: (p: string) => `Oferecer workshop · ${p}`,
@@ -1170,7 +1170,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
             <div className="max-[379px]:hidden">
               <span className="inline-block bg-bbq-yellow text-bbq-black border-2 border-bbq-black shadow-hard-sm px-3 py-1 font-black text-[10px] tracking-[0.05em] uppercase">{c.heroBadge}</span>
             </div>
-            <h1 className="m-0 font-black uppercase tracking-tighter leading-[0.92] text-[clamp(2.4rem,11vw,6.25rem)]" style={{ textShadow: '5px 5px 0 #1a1a1a' }}>
+            <h1 className="m-0 font-black uppercase tracking-tighter leading-[0.92] text-[min(clamp(2.4rem,11vw,6.25rem),11svh)]" style={{ textShadow: '5px 5px 0 #1a1a1a' }}>
               {c.h1Lines.map((l, i) => <span key={i} className="block whitespace-nowrap">{l}</span>)}
             </h1>
             {invite && (
