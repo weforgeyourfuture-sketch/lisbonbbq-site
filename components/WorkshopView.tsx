@@ -149,7 +149,9 @@ const COPY = {
       { q: 'Posso oferecer?', a: 'Sim. O voucher digital custa 110 €, chega por email logo após o pagamento e é válido durante 12 meses. Quem recebe escolhe a data.' },
       { q: 'Política de cancelamento', a: 'Se não puderes vir, o teu lugar é transferível para outra pessoa ou para outra data.' },
     ],
+    calEyebrow: 'Calendário',
     calNext: 'Próximo workshop',
+    calTba: 'Por anunciar',
     soldOut: 'Esgotado',
     calMeta: '3 horas',
     recent: [
@@ -369,7 +371,9 @@ const COPY = {
       { q: 'Can I give it as a gift?', a: 'Yes. The digital voucher costs €110, arrives by email right after payment and is valid for 12 months. They pick the date.' },
       { q: 'Cancellation policy', a: "If you can't make it, your place can be transferred to someone else or to another date." },
     ],
+    calEyebrow: 'Calendar',
     calNext: 'Next workshop',
+    calTba: 'To be announced',
     soldOut: 'Sold out',
     calMeta: '3 hours',
     recent: [
@@ -1446,29 +1450,33 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
         </div>
       </section>
 
-      {/* EDIÇÕES ANTERIORES: prova de procura, secundária */}
-      <section id="calendario" className="border-t-4 border-bbq-cream">
-        <div className="max-w-6xl mx-auto px-5 py-14 flex flex-col gap-6">
-          <div className="flex flex-col gap-3 max-w-[44rem]">
-            <Eyebrow>{c.pastEyebrow}</Eyebrow>
-            <h2 className="m-0 font-black uppercase leading-none tracking-tighter text-[clamp(1.75rem,4vw,2.5rem)]">{c.pastH2}</h2>
-            <p className="m-0 leading-normal text-bbq-cream/80">{c.pastP}</p>
+      {/* EDIÇÕES ANTERIORES: design original do calendário (cartão vermelho da próxima
+          sessão + cartões «Esgotado»), com o texto atualizado. */}
+      <section id="calendario" className="bg-bbq-cream text-bbq-black border-t-4 border-bbq-yellow">
+        <div className="max-w-6xl mx-auto px-5 py-20 flex flex-col gap-8">
+          <div className="flex flex-col gap-4 max-w-[44rem]">
+            <Eyebrow color="text-bbq-red">{c.calEyebrow}</Eyebrow>
+            <H2>{c.pastEyebrow}</H2>
           </div>
-          <div className="grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(13rem, 100%), 1fr))' }}>
-            {c.recent.map((r) => (
-              <div key={r.d} className="border-2 border-bbq-cream/40 p-4 flex flex-col gap-2">
-                <div className="flex justify-between items-start gap-3">
-                  <span className="text-xl leading-none font-black uppercase tracking-tight">{r.d}</span>
-                  <span className="flex-none bg-bbq-red text-white px-2 py-1 font-black text-[0.6875rem] tracking-[0.08em] uppercase">{c.soldOut}</span>
-                </div>
-                <span className="font-bold uppercase text-sm leading-tight text-bbq-cream/80">{r.s} · {c.calMeta}</span>
+          <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(14rem, 100%), 1fr))' }}>
+            {(openEditions.length ? openEditions : [null]).map((ed) => (
+              <div key={ed ? ed.id : 'next'} className="bg-bbq-red text-white border-4 border-bbq-black shadow-hard p-5 flex flex-col gap-3">
+                <span className="font-black text-xs tracking-[0.1em] uppercase">{c.calNext}</span>
+                <span className="text-2xl leading-tight font-black uppercase tracking-tight">{ed ? edDay(ed, L) : c.calTba}</span>
+                <span className="font-bold text-[0.9375rem] leading-snug">{ed ? `${lang === 'en' ? ed.titleEn : ed.titlePt} · ${hour(ed.startTime)}–${hour(ed.endTime)}` : c.nextTbaNote}</span>
+                <button type="button" onClick={() => { if (ed) { setBook((b) => ({ ...b, editionId: ed.id })); goForm('calendar'); } else goNotify('calendar'); }} className="mt-auto self-start bg-bbq-yellow text-bbq-black border-2 border-bbq-black shadow-hard-sm px-4 py-2 min-h-[44px] font-black text-xs tracking-[0.1em] uppercase">{ed ? c.calBook : c.ctaNotify}</button>
               </div>
             ))}
-          </div>
-          <div>
-            <button type="button" onClick={() => (nextEdition ? goForm('past') : goNotify('past'))} className="font-black text-sm tracking-[0.1em] uppercase text-bbq-yellow underline underline-offset-4">
-              {nextEdition ? c.ctaBook : c.ctaNotify} →
-            </button>
+            {c.recent.slice(0, 3).map((r) => (
+              <div key={r.d} className="bg-white border-4 border-bbq-black p-5 flex flex-col gap-3">
+                <div className="flex justify-between items-start gap-3">
+                  <span className="text-2xl leading-none font-black uppercase tracking-tight">{r.d}</span>
+                  <span className="flex-none bg-bbq-red text-white px-2 py-1 font-black text-xs tracking-[0.08em] uppercase">{c.soldOut}</span>
+                </div>
+                <span className="font-black uppercase leading-tight">{r.s}</span>
+                <span className="font-bold text-sm text-gray-600">{c.calMeta}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
