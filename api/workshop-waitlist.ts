@@ -984,6 +984,7 @@ async function createGiftCheckout(req: any, res: any) {
 
   const buyerName = str(b.buyerName, 120);
   const buyerEmail = str(b.buyerEmail, 200).toLowerCase();
+  const buyerPhone = str(b.buyerPhone, 40);
   const recipientName = str(b.recipientName, 80);
   const message = str(b.message, 300);
   const consent = b.consent === true;
@@ -998,16 +999,23 @@ async function createGiftCheckout(req: any, res: any) {
   const amount = GIFT_PRICE_CENTS;
   const expiresAt = new Date(Date.now() + CHECKOUT_TTL_MIN * 60 * 1000 + 30 * 1000);
   let gift: any = null;
+  // Telemóvel (opcional) vai para buyer_phone. Enquanto a migração 20261209 não estiver
+  // aplicada, a coluna não existe: nesse caso grava sem ela e guarda o número em utm.buyer_phone.
+  let phoneColumn = !!buyerPhone;
   for (let attempt = 0; attempt < 5 && !gift; attempt++) {
+    const utm = withCapi(req, b);
     const { data, error } = await supabase.from("workshop_gift_vouchers").insert({
       code: newGiftCode(), buyer_name: buyerName, buyer_email: buyerEmail,
+      ...(phoneColumn ? { buyer_phone: buyerPhone } : {}),
       recipient_name: recipientName || null, message: message || null, amount_cents: amount, lang,
       consent, consent_at: new Date().toISOString(), consent_text: lang === "en" ? GIFT_CONSENT_TEXT_EN : GIFT_CONSENT_TEXT,
-      utm: withCapi(req, b),
+      utm: buyerPhone && !phoneColumn ? { ...(utm || {}), buyer_phone: buyerPhone } : utm,
       status: "pending", expires_at: expiresAt.toISOString(),
     }).select("id").single();
     if (data) gift = data;
-    else if (error && error.code !== "23505") {
+    else if (error && phoneColumn && /buyer_phone/.test(error.message || "")) {
+      phoneColumn = false;
+    } else if (error && error.code !== "23505") {
       console.error("[workshop-gift] insert failed:", error);
       return res.status(500).json({ error: "save_failed" });
     }
@@ -1034,8 +1042,8 @@ async function createGiftCheckout(req: any, res: any) {
       client_reference_id: gift.id,
       expires_at: Math.floor(expiresAt.getTime() / 1000) - 30,
       line_items,
-      metadata: { gift_id: gift.id, kind: "workshop" },
-      payment_intent_data: { description: "Giftbox workshop", metadata: { gift_id: gift.id, kind: "workshop" } },
+      metadata: { gift_id: gift.id, kind: "workshop", ...(buyerPhone ? { buyer_phone: buyerPhone } : {}) },
+      payment_intent_data: { description: "Giftbox workshop", metadata: { gift_id: gift.id, kind: "workshop", ...(buyerPhone ? { buyer_phone: buyerPhone } : {}) } },
       ...sessionUi(
         b.embedded === true,
         `${origin}/workshop?giftbox=ok&session_id={CHECKOUT_SESSION_ID}${en ? "&lang=en" : ""}`,
@@ -1237,7 +1245,7 @@ async function markGiftPaid(session: any) {
       from: FROM, to: NOTIFY_EMAIL,
       subject: `🎁 Giftbox paga: ${row.buyer_name}`,
       html: `<table style="font-family:Arial,sans-serif;font-size:14px">${([
-        ["Código", fmtGift(row.code)], ["Comprador", row.buyer_name], ["Email", row.buyer_email],
+        ["Código", fmtGift(row.code)], ["Comprador", row.buyer_name], ["Email", row.buyer_email], ["Telemóvel", row.buyer_phone || row.utm?.buyer_phone || "—"],
         ["Para", row.recipient_name || "—"], ["Mensagem", row.message || "—"],
         ["Total", `${(row.amount_cents / 100).toFixed(2)}€`], ["Válido até", row.valid_until || "—"],
         ["Sessão Stripe", session.id],

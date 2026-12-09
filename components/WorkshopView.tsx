@@ -80,6 +80,8 @@ const COPY = {
     extraSkip: 'Saltar',
     extraThanks: 'Obrigado. Ficou registado.',
     lNameOpt: 'Nome (opcional)',
+    lPhoneOpt: 'Telemóvel (opcional)',
+    errPhone: 'O telemóvel parece incompleto. Confirma o número ou deixa o campo vazio.',
     qSlotOpt: 'Que horário te dá mais jeito? (opcional)',
     chips: ['Refeição incluída', 'Ao vivo em Lisboa'],
     limited: 'Vagas limitadas',
@@ -302,6 +304,8 @@ const COPY = {
     extraSkip: 'Skip',
     extraThanks: 'Thanks. Got it.',
     lNameOpt: 'Name (optional)',
+    lPhoneOpt: 'Mobile (optional)',
+    errPhone: 'That mobile number looks incomplete. Check it or leave the field empty.',
     qSlotOpt: 'Which day works best for you? (optional)',
     chips: ['Meal included', 'Live in Lisbon'],
     limited: 'Limited spots',
@@ -713,6 +717,8 @@ const Choice: React.FC<{ options: { value: string; label: string }[]; value: str
 const shareBtn = 'inline-flex items-center justify-center min-h-[48px] px-4 bg-bbq-cream text-bbq-black border-4 border-bbq-cream font-black uppercase text-sm tracking-wider no-underline transition-colors hover:bg-bbq-yellow hover:border-bbq-yellow cursor-pointer';
 
 const inputCls = 'w-full box-border bg-white text-bbq-black border-4 border-bbq-black px-5 py-4 text-xl font-black outline-none focus:shadow-[0_0_0_4px_#F4B41A]';
+// Telemóvel opcional: vazio passa; se for preenchido, tem de ter pelo menos 9 dígitos.
+const badPhone = (p: string) => p.trim() !== '' && p.replace(/\D/g, '').length < 9;
 
 export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
   const L: Lang = lang === 'en' ? 'en' : 'pt';
@@ -848,7 +854,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
   const giftReturn = params.get('giftbox');
   // O voucher tem secção própria. O formulário abre ao clicar em «Oferecer workshop».
   const [giftOpen, setGiftOpen] = useState(!!giftReturn);
-  const [gift, setGift] = useState({ buyerName: '', buyerEmail: '', recipientName: '', message: '', consent: false, website: '' });
+  const [gift, setGift] = useState({ buyerName: '', buyerEmail: '', buyerPhone: '', recipientName: '', message: '', consent: false, website: '' });
   const [giftError, setGiftError] = useState('');
   const [giftPaying, setGiftPaying] = useState(false);
   const [giftDone, setGiftDone] = useState<{ status: string; firstName: string } | null>(null);
@@ -887,6 +893,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
     if (!gift.buyerName.trim()) missing.push(c.fName);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gift.buyerEmail.trim())) missing.push(c.fEmail);
     if (missing.length) { setGiftError(c.errMissing(missing.join(', '))); return; }
+    if (badPhone(gift.buyerPhone)) { setGiftError(c.errPhone); return; }
     if (!gift.consent) { setGiftError(c.errBookConsent); return; }
     setGiftPaying(true);
     try {
@@ -897,7 +904,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
       });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !(d?.url || d?.clientSecret)) throw new Error(d?.error || 'failed');
-      identifyLead({ email: gift.buyerEmail.trim(), name: gift.buyerName.trim() });
+      identifyLead({ email: gift.buyerEmail.trim(), name: gift.buyerName.trim(), phone: gift.buyerPhone.trim() || undefined });
       track('workshop_giftbox_checkout_started', { value: giftTotal, lang, embedded: !!d.clientSecret });
       if (d.clientSecret) { setPayStage({ kind: 'gift', clientSecret: d.clientSecret, amount: giftTotal }); setGiftPaying(false); return; }
       window.location.href = d.url;
@@ -1005,7 +1012,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
 
   // ── Lista de espera curta, dentro do bloco de compra ──
   const [altOpen, setAltOpen] = useState(returnState === 'cancelada');
-  const [quick, setQuick] = useState({ name: '', email: '', slot: '', consent: false, website: '' });
+  const [quick, setQuick] = useState({ name: '', email: '', phone: '', slot: '', consent: false, website: '' });
   const [quickError, setQuickError] = useState('');
   const [quickSending, setQuickSending] = useState(false);
   const [quickDone, setQuickDone] = useState('');
@@ -1014,6 +1021,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
     e.preventDefault();
     // Só o email e o consentimento são obrigatórios.
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(quick.email.trim())) { setQuickError(c.errMissing(c.fEmail)); return; }
+    if (badPhone(quick.phone)) { setQuickError(c.errPhone); return; }
     if (!quick.consent) { setQuickError(c.errConsent); return; }
     setQuickSending(true);
     try {
@@ -1021,7 +1029,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          quick: true, name: quick.name, email: quick.email, preferredSlot: quick.slot,
+          quick: true, name: quick.name, email: quick.email, phone: quick.phone, preferredSlot: quick.slot,
           consent: quick.consent, website: quick.website, lang,
           priceVariant: variant, inviteCode: invite ? inviteCode : undefined,
           utm, landingUrl: window.location.href, referrer: document.referrer || undefined,
@@ -1029,7 +1037,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
       });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d?.ok) throw new Error(d?.error || 'failed');
-      identifyLead({ email: quick.email.trim(), name: quick.name.trim() });
+      identifyLead({ email: quick.email.trim(), name: quick.name.trim(), phone: quick.phone.trim() || undefined });
       track('workshop_waitlist_submitted', { variant, lang, quick: true, from: returnState === 'cancelada' ? 'checkout_cancelled' : 'booking', slot: quick.slot, invited: !!d.invited, duplicate: !!d.duplicate });
       setQuickDone(d.firstName || quick.name.trim().split(' ')[0] || '-');
       setDone({ firstName: d.firstName || quick.name.trim().split(' ')[0], duplicate: d.duplicate, inviteCode: d.inviteCode, invitePrice: d.invitePrice, publicPrice: d.publicPrice, email: quick.email.trim() });
@@ -1045,6 +1053,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
     // Primeiro passo: só email e consentimento são obrigatórios. Nome e horário são
     // opcionais; experiência, motivo e origem ficam para depois (passo opcional).
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) { setError(c.errMissing(c.fEmail)); return; }
+    if (badPhone(form.phone)) { setError(c.errPhone); return; }
     if (!form.consent) { setError(c.errConsent); return; }
 
     setSending(true);
@@ -1053,7 +1062,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: form.name, email: form.email,
+          name: form.name, email: form.email, phone: form.phone,
           preferredSlot: form.slot,
           consent: form.consent, website: form.website, lang,
           priceVariant: variant, inviteCode: invite ? inviteCode : undefined,
@@ -1062,7 +1071,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
       });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d?.ok) throw new Error(d?.error || 'failed');
-      identifyLead({ email: form.email.trim(), name: form.name.trim() || undefined });
+      identifyLead({ email: form.email.trim(), name: form.name.trim() || undefined, phone: form.phone.trim() || undefined });
       track('workshop_waitlist_submitted', { variant, lang, invited: !!d.invited, slot: form.slot || undefined, has_name: !!form.name.trim(), duplicate: !!d.duplicate });
       setDone({ firstName: d.firstName || form.name.trim().split(' ')[0], duplicate: d.duplicate, inviteCode: d.inviteCode, invitePrice: d.invitePrice, publicPrice: d.publicPrice, email: form.email.trim() });
       formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1407,13 +1416,17 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
                     <input className={inputCls} type="email" autoComplete="email" inputMode="email" placeholder="nome@email.pt" value={gift.buyerEmail} onChange={(e) => setG('buyerEmail')(e.target.value)} />
                   </label>
                 </div>
+                <label className="flex flex-col gap-2">
+                  <span className="font-black text-sm tracking-[0.1em] uppercase">{c.lPhoneOpt}</span>
+                  <input className={inputCls} type="tel" autoComplete="tel" inputMode="tel" placeholder="912 345 678" value={gift.buyerPhone} onChange={(e) => setG('buyerPhone')(e.target.value)} />
+                </label>
                 <label className="flex gap-3 items-start cursor-pointer leading-normal text-[0.9375rem]">
                   <input type="checkbox" checked={gift.consent} onChange={(e) => setG('consent')(e.target.checked)} className="w-6 h-6 m-0 flex-none accent-[#d91a2a]" />
                   <span>{c.gConsent}<a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-bbq-red font-bold underline">{c.consentLink}</a>.</span>
                 </label>
                 {giftError && <p role="alert" className="m-0 px-4 py-3 border-4 border-bbq-red font-bold leading-snug">{giftError}</p>}
                 {payStage?.kind === 'gift' ? (
-                  <div className="bg-bbq-black text-white"><EmbeddedPay clientSecret={payStage.clientSecret} amount={c.money(payStage.amount)} lang={lang} email={gift.buyerEmail.trim()} labels={payLabels} onChange={() => setPayStage(null)} /></div>
+                  <div className="bg-bbq-black text-white"><EmbeddedPay clientSecret={payStage.clientSecret} amount={c.money(payStage.amount)} lang={lang} email={gift.buyerEmail.trim()} phone={gift.buyerPhone} labels={payLabels} onChange={() => setPayStage(null)} /></div>
                 ) : (
                   <Btn type="submit" variant="dark" disabled={giftPaying} className="w-full" style={{ boxShadow: '4px 4px 0 0 #d91a2a' }}>{giftPaying ? c.paying : c.pay(c.money(giftTotal))}</Btn>
                 )}
@@ -1570,6 +1583,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
                     <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(13rem, 100%), 1fr))' }}>
                       <input aria-label={c.lEmail} className={inputCls} type="email" autoComplete="email" inputMode="email" placeholder="nome@email.pt" value={quick.email} onChange={(e) => setQ('email')(e.target.value)} />
                       <input aria-label={c.lNameOpt} className={inputCls} type="text" autoComplete="name" placeholder={c.lNameOpt} value={quick.name} onChange={(e) => setQ('name')(e.target.value)} />
+                      <input aria-label={c.lPhoneOpt} className={inputCls} type="tel" autoComplete="tel" inputMode="tel" placeholder={c.lPhoneOpt} value={quick.phone} onChange={(e) => setQ('phone')(e.target.value)} />
                     </div>
                     <fieldset className="flex flex-col gap-2 border-0 p-0 m-0">
                       <legend className="font-black text-sm tracking-[0.1em] uppercase mb-2">{c.qSlotOpt}</legend>
@@ -1727,6 +1741,10 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
               <label className="flex flex-col gap-2">
                 <span className="font-black text-sm tracking-[0.1em] uppercase">{c.lNameOpt}</span>
                 <input className={inputCls} type="text" autoComplete="name" placeholder={c.phName} value={form.name} onChange={(e) => set('name')(e.target.value)} />
+              </label>
+              <label className="flex flex-col gap-2">
+                <span className="font-black text-sm tracking-[0.1em] uppercase">{c.lPhoneOpt}</span>
+                <input className={inputCls} type="tel" autoComplete="tel" inputMode="tel" placeholder="912 345 678" value={form.phone} onChange={(e) => set('phone')(e.target.value)} />
               </label>
               <Choice label={c.qSlotOpt} options={opts(SLOTS)} value={form.slot} onChange={set('slot')} />
               <label className="flex gap-3 items-start cursor-pointer leading-normal text-[0.9375rem]">
