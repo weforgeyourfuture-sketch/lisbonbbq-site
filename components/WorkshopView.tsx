@@ -1163,7 +1163,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
         <div className="absolute inset-0 md:hidden" style={{ background: 'linear-gradient(to top, rgba(26,26,26,0.95) 0%, rgba(26,26,26,0.8) 45%, rgba(26,26,26,0.25) 80%, rgba(26,26,26,0.1) 100%)' }} />
         {/* Primeiro ecrã compacto: os dois botões ficam logo a seguir ao título, para
             continuarem à vista com o aviso de cookies aberto (telemóvel e portátil). */}
-        <div className="relative max-w-6xl mx-auto px-5 pb-10 md:pb-14 pt-32 md:pt-10 md:min-h-[32rem] flex flex-col justify-end">
+        <div className="relative max-w-6xl mx-auto px-5 pb-24 md:pb-14 pt-10 min-h-[calc(100svh-5.25rem)] md:min-h-[calc(100svh-4rem)] flex flex-col justify-end">
           <div className="flex flex-col gap-4 md:gap-5 max-w-[52rem]">
             <div className="max-[379px]:hidden">
               <span className="inline-block bg-bbq-yellow text-bbq-black border-2 border-bbq-black shadow-hard-sm px-3 py-1 font-black text-[10px] tracking-[0.05em] uppercase">{c.heroBadge}</span>
