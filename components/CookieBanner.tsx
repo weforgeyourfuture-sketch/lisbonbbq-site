@@ -105,10 +105,12 @@ export const CookieBanner: React.FC = () => {
       className="no-print fixed inset-x-0 bottom-0 z-[100] bg-bbq-black text-bbq-cream border-t-4 border-bbq-yellow shadow-[0_-8px_0_0_rgba(0,0,0,0.25)] font-sans"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
-      <div className="max-w-6xl mx-auto px-4 py-5 flex flex-col gap-4 max-h-[80vh] overflow-y-auto">
-        <div className="flex flex-col gap-2">
-          <h2 id="cookie-title" className="m-0 font-black uppercase text-lg tracking-tight">Cookies</h2>
-          <p className="m-0 text-sm leading-relaxed max-w-3xl">
+      {/* Compacto para não tapar o primeiro ecrã: no computador, texto e botões na mesma linha;
+          no telemóvel, os três botões numa só fila com o mesmo peso visual. */}
+      <div className={`max-w-6xl mx-auto px-4 py-3 md:py-4 flex flex-col gap-3 max-h-[80vh] overflow-y-auto ${details ? '' : 'md:flex-row md:items-center md:gap-6'}`}>
+        <div className="flex flex-col gap-1 md:flex-1">
+          <p className="m-0 text-[0.8125rem] md:text-sm leading-snug max-w-3xl">
+            <span id="cookie-title" role="heading" aria-level={2} className="font-black uppercase tracking-tight text-bbq-yellow mr-1">Cookies.</span>
             {c.intro}{' '}
             <a href="/privacy" className="text-bbq-yellow underline">{c.privacy}</a>
           </p>
@@ -122,20 +124,20 @@ export const CookieBanner: React.FC = () => {
           </div>
         )}
 
-        <div className="flex flex-wrap gap-3">
+        <div className="grid grid-cols-3 gap-2 md:flex md:flex-none md:gap-3">
           {details ? (
-            <button type="button" onClick={() => decide(analytics, marketing)} className="min-h-[48px] px-5 bg-bbq-black text-bbq-cream border-2 border-bbq-cream font-black uppercase text-sm tracking-wider">
+            <button type="button" onClick={() => decide(analytics, marketing)} className="min-h-[44px] px-1 md:px-5 bg-bbq-black text-bbq-cream border-2 border-bbq-cream font-black uppercase text-xs md:text-sm tracking-normal md:tracking-wider leading-tight">
               {c.save}
             </button>
           ) : (
-            <button type="button" onClick={() => setDetails(true)} className="min-h-[48px] px-5 bg-bbq-black text-bbq-cream border-2 border-bbq-cream font-black uppercase text-sm tracking-wider">
+            <button type="button" onClick={() => setDetails(true)} className="min-h-[44px] px-1 md:px-5 bg-bbq-black text-bbq-cream border-2 border-bbq-cream font-black uppercase text-xs md:text-sm tracking-normal md:tracking-wider leading-tight">
               {c.choose}
             </button>
           )}
-          <button type="button" onClick={() => decide(false, false)} className="min-h-[48px] px-5 bg-bbq-black text-bbq-cream border-2 border-bbq-cream font-black uppercase text-sm tracking-wider">
+          <button type="button" onClick={() => decide(false, false)} className="min-h-[44px] px-1 md:px-5 bg-bbq-black text-bbq-cream border-2 border-bbq-cream font-black uppercase text-xs md:text-sm tracking-normal md:tracking-wider leading-tight">
             {c.reject}
           </button>
-          <button type="button" onClick={() => decide(true, true)} className="min-h-[48px] px-5 bg-bbq-yellow text-bbq-black border-2 border-bbq-yellow font-black uppercase text-sm tracking-wider">
+          <button type="button" onClick={() => decide(true, true)} className="min-h-[44px] px-1 md:px-5 bg-bbq-yellow text-bbq-black border-2 border-bbq-yellow font-black uppercase text-xs md:text-sm tracking-normal md:tracking-wider leading-tight">
             {c.accept}
           </button>
         </div>

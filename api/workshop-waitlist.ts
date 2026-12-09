@@ -65,6 +65,8 @@ function escapeHtml(text: string | undefined | null) {
 }
 
 const firstName = (name: string) => (name || "").trim().split(/\s+/)[0] || "";
+// Saudação nos emails da lista: o nome passou a ser opcional, por isso sem nome fica «Olá» / «Hi».
+const greet = (name: string, lang: Lang = "pt") => firstName(name) || (lang === "en" ? "Hi" : "Olá");
 
 function newCode() {
   let c = "";
@@ -135,7 +137,7 @@ function inviteBox(code: string, p: { public: number; invite: number }, lang: La
 }
 
 function welcomeEmail(row: any, p: { public: number; invite: number }, inviterFirst?: string, lang: Lang = "pt") {
-  const fn = escapeHtml(firstName(row.name));
+  const fn = escapeHtml(greet(row.name, lang));
   if (lang === "en") {
     const viaInviteEn = inviterFirst
       ? `<p>You came in through <strong>${escapeHtml(inviterFirst)}</strong>'s invite: your spot is <strong>€${p.invite}</strong>, at the same grill station.</p>`
@@ -155,7 +157,7 @@ function welcomeEmail(row: any, p: { public: number; invite: number }, inviterFi
     : "";
   return layout(
     "Estás na lista",
-    `<p>${fn}, já estás na waiting list do workshop de churrasco da Lisbon BBQ.</p>
+    `<p>${fn}, já estás na lista de espera do workshop de churrasco da Lisbon BBQ.</p>
      ${viaInvite}
      <p>Sempre que abrirmos novas datas de workshop, avisamos-te primeiro: tens 48 horas de prioridade antes de abrirmos ao público. Não pagas nada agora.</p>
      ${inviteBox(row.invite_code, p)}
@@ -167,7 +169,7 @@ function inviterJoinedEmail(inviter: any, invitee: any, p: { public: number; inv
   if (inviter.lang === "en") {
     return layout(
       "Your mate is in",
-      `<p>${escapeHtml(firstName(inviter.name))}, <strong>${escapeHtml(firstName(invitee.name))}</strong> joined the waiting list with your invite.</p>
+      `<p>${escapeHtml(firstName(inviter.name))}, <strong>${escapeHtml(firstName(invitee.name) || "A mate")}</strong> joined the waiting list with your invite.</p>
      <p>You'll be at the same grill station and you both pay <strong>€${p.invite}</strong> instead of €${p.public}. We'll let you both know when the dates open.</p>
      <p>Your invite still works for more mates: <a href="${inviteLink(inviter.invite_code)}">${inviteLink(inviter.invite_code)}</a></p>
      <p>See you at the embers,<br><strong>LisbonBBQ team</strong></p>`,
@@ -176,7 +178,7 @@ function inviterJoinedEmail(inviter: any, invitee: any, p: { public: number; inv
   }
   return layout(
     "O teu camarada entrou",
-    `<p>${escapeHtml(firstName(inviter.name))}, <strong>${escapeHtml(firstName(invitee.name))}</strong> entrou na waiting list com o teu convite.</p>
+    `<p>${escapeHtml(firstName(inviter.name))}, <strong>${escapeHtml(firstName(invitee.name) || "Um camarada")}</strong> entrou na lista de espera com o teu convite.</p>
      <p>Ficam na mesma estação de grelha e os dois pagam <strong>${p.invite}€</strong> em vez de ${p.public}€. Avisamos-vos quando abrirem as datas.</p>
      <p>O convite continua a valer para mais camaradas: <a href="${inviteLink(inviter.invite_code)}">${inviteLink(inviter.invite_code)}</a></p>
      <p>Até à brasa,<br><strong>Equipa LisbonBBQ</strong></p>`
@@ -185,8 +187,8 @@ function inviterJoinedEmail(inviter: any, invitee: any, p: { public: number; inv
 
 function internalEmail(row: any, inviter: any | null, quick = false) {
   const rows: [string, string][] = [
-    ["Origem", quick ? "Registo curto (bloco de compra: «Datas futuras» / checkout cancelado)" : "Formulário completo da waiting list"],
-    ["Nome", row.name],
+    ["Origem", quick ? "Registo curto (bloco de compra: «Datas futuras» / checkout cancelado)" : "Formulário da lista de espera (só email obrigatório)"],
+    ["Nome", row.name || "—"],
     ["Email", row.email],
     ["Telemóvel", row.phone || "—"],
     ["Horário", row.preferred_slot || "—"],
@@ -208,7 +210,7 @@ function reminderEmail(row: any) {
   if (row.lang === "en") {
     return layout(
       "Your mate can still make it",
-      `<p>${escapeHtml(firstName(row.name))}, your spot on the waiting list is saved.</p>
+      `<p>${escapeHtml(greet(row.name, "en"))}, your spot on the waiting list is saved.</p>
      <p>Your invite is still on: anyone who signs up with your link joins your grill station, and you both pay <strong>€${row.invite_price} instead of €${row.public_price}</strong>.</p>
      <p><a class="btn" href="${link}">Share my invite</a></p>
      <p style="font-size:13px;word-break:break-all">${link}</p>
@@ -218,7 +220,7 @@ function reminderEmail(row: any) {
   }
   return layout(
     "O teu camarada ainda vai a tempo",
-    `<p>${escapeHtml(firstName(row.name))}, o teu lugar na waiting list está guardado.</p>
+    `<p>${escapeHtml(greet(row.name))}, o teu lugar na lista de espera está guardado.</p>
      <p>O teu convite continua de pé: quem se inscrever com o teu link fica na tua estação de grelha, e os dois pagam <strong>${row.invite_price}€ em vez de ${row.public_price}€</strong>.</p>
      <p><a class="btn" href="${link}">Partilhar o meu convite</a></p>
      <p style="font-size:13px;word-break:break-all">${link}</p>
@@ -236,7 +238,7 @@ function reminderEmail(row: any) {
 function announceEmail(row: any, editions: any[]) {
   const en = row.lang === "en";
   const listOnly = editions.length > 0 && editions.every((e) => e.list_only === true);
-  const fn = escapeHtml(firstName(row.name));
+  const fn = escapeHtml(greet(row.name, en ? "en" : "pt"));
   const link = `${SITE}/workshop?utm_source=waitlist&utm_medium=email&utm_campaign=novas-datas${en ? "&lang=en" : ""}#datas`;
   const pub = Math.round((editions[0]?.price_cents ?? 11000) / 100);
   const inv = Math.round((editions[0]?.invite_price_cents ?? editions[0]?.price_cents ?? 9000) / 100);
@@ -938,6 +940,37 @@ async function giftStatus(code: string): Promise<{ valid: boolean; reason?: stri
   return { valid: true, validUntil: g.valid_until };
 }
 
+// Perguntas opcionais depois da inscrição na lista (experiência, motivo, origem).
+// Identifica a linha pelo par código de convite + email, devolvidos à pessoa no
+// momento da inscrição. Só preenche campos ainda vazios e ignora valores fora das opções.
+const PROFILE_OPTIONS: Record<string, string[]> = {
+  experience: ["Nunca", "Às vezes", "Sou o grelhador da família"],
+  motive: ["Aprender a grelhar", "A malta e a mesa", "As duas"],
+  heard_from: ["instagram", "amigos", "evento", "google", "outro"],
+};
+async function updateProfile(req: any, res: any) {
+  const b = await readJsonBody(req);
+  const code = cleanCode(b.inviteCode);
+  const email = str(b.email, 200).toLowerCase();
+  if (!code || !email) return res.status(400).json({ error: "invalid" });
+  const patch: Record<string, string> = {};
+  const map: Record<string, string> = { experience: "experience", motive: "motive", heard_from: "heardFrom" };
+  for (const [col, key] of Object.entries(map)) {
+    const v = str(b[key], 60);
+    if (v && PROFILE_OPTIONS[col].includes(v)) patch[col] = v;
+  }
+  if (!Object.keys(patch).length) return res.status(200).json({ ok: true });
+  const { data: row } = await supabase
+    .from("workshop_waitlist")
+    .select("id, email, experience, motive, heard_from")
+    .eq("invite_code", code)
+    .maybeSingle();
+  if (!row || String(row.email).toLowerCase() !== email) return res.status(404).json({ error: "not_found" });
+  for (const col of Object.keys(patch)) if ((row as any)[col]) delete patch[col];
+  if (Object.keys(patch).length) await supabase.from("workshop_waitlist").update(patch).eq("id", row.id);
+  return res.status(200).json({ ok: true });
+}
+
 async function checkGift(req: any, res: any) {
   const code = cleanGift(req.query?.code);
   res.setHeader("Cache-Control", "no-store");
@@ -1329,6 +1362,7 @@ export default async function handler(req: any, res: any) {
   if (req.method === "POST" && task === "gift-checkout") return createGiftCheckout(req, res);
   if (req.method === "GET" && task === "gift") return getGift(req, res);
   if (req.method === "GET" && task === "gift-check") return checkGift(req, res);
+  if (req.method === "POST" && task === "profile") return updateProfile(req, res);
 
   // Cron diário (vercel.json → crons): lembrete aos 3 dias. Vive neste ficheiro
   // porque o plano Hobby da Vercel limita o deploy a 12 funções em api/.
@@ -1364,16 +1398,12 @@ export default async function handler(req: any, res: any) {
   const consent = b.consent === true;
   const lang: Lang = b.lang === "en" ? "en" : "pt";
 
-  // quick: registo curto a partir do bloco de compra ("Nenhuma destas datas
-  // dá?"): só nome, email, horário e consentimento.
+  // Só o email e o consentimento são obrigatórios. Nome e horário são opcionais;
+  // experiência, motivo e origem chegam depois da inscrição (task=profile), também
+  // opcionais. quick: registo curto a partir do bloco de compra («Datas futuras»).
   const quick = b.quick === true;
   const errors: string[] = [];
-  if (!name) errors.push("nome");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push("email");
-  if (!quick && phone.replace(/\D/g, "").length < 9) errors.push("telemóvel");
-  if (!preferred_slot) errors.push("horário");
-  if (!quick && !experience) errors.push("experiência");
-  if (!quick && !motive) errors.push("motivo");
   if (!consent) errors.push("consentimento");
   if (errors.length) return res.status(400).json({ error: "invalid", fields: errors });
 
@@ -1458,7 +1488,7 @@ export default async function handler(req: any, res: any) {
     try {
       await resend.emails.send({
         from: FROM, to: inviter.email, replyTo: REPLY_TO,
-        subject: inviter.lang === "en" ? `${firstName(row.name)} joined with your invite` : `${firstName(row.name)} entrou com o teu convite`,
+        subject: inviter.lang === "en" ? `${firstName(row.name) || "A mate"} joined with your invite` : `${firstName(row.name) || "Um camarada"} entrou com o teu convite`,
         html: inviterJoinedEmail(inviter, row, effective),
       });
     } catch (e) {
@@ -1468,7 +1498,7 @@ export default async function handler(req: any, res: any) {
   try {
     await resend.emails.send({
       from: FROM, to: NOTIFY_EMAIL,
-      subject: `🔥 Waiting list workshop: ${row.name}${inviter ? " (convite)" : ""}${quick ? " (registo curto)" : ""}`,
+      subject: `🔥 Waiting list workshop: ${row.name || "(sem nome)"}${inviter ? " (convite)" : ""}${quick ? " (registo curto)" : ""}`,
       html: internalEmail(row, inviter, quick),
     });
   } catch (e) {

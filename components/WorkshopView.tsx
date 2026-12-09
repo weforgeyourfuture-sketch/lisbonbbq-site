@@ -53,17 +53,42 @@ const COPY = {
     heroBadge: 'Workshop de churrasco · Lisboa',
     heroAlt: 'Quatro homens à volta de uma grelha a carvão ao fim da tarde, com um pitmaster a explicar',
     h1: 'Nunca mais erres o ponto da carne.',
-    heroP: 'Três horas à volta do fogo, com malta que gosta do mesmo que tu. Aprendes a grelhar como se faz cá e acabas à mesa longa, a comer o que grelharam juntos.',
+    heroP: 'Três horas à volta da grelha, com um pitmaster ao teu lado. No fim, sentas-te à mesa longa a comer o que grelhaste com a malta.',
+    ctaNotify: 'Avisem-me das próximas datas',
+    ctaGift: (p: string) => `Oferecer workshop · ${p}`,
+    ctaNotifyNote: 'Entrar na lista é grátis. Recebes acesso às novas datas com 48 horas de prioridade.',
+    nextEyebrow: 'Próxima sessão',
+    nextTba: 'Próxima sessão por anunciar',
+    nextTbaNote: 'Quem está na lista de espera sabe primeiro e tem 48 horas de prioridade.',
+    nextLeft: (n: number) => (n === 1 ? '1 lugar disponível' : `${n} lugares disponíveis`),
+    voucherEyebrow: 'Para oferecer',
+    voucherH2: 'Oferece um workshop',
+    voucherLine: (p: string) => `Voucher digital para 1 pessoa · ${p}`,
+    voucherP: 'Recebes por email após o pagamento, pronto a imprimir ou reencaminhar. Válido durante 12 meses. Quem recebe escolhe a data.',
+    voucherInclH: 'Está incluído',
+    voucherIncl: ['Workshop prático de 3 horas em Lisboa', 'Refeição à mesa longa', 'Avental Lisbon BBQ'],
+    voucherFormH: 'Personaliza o teu voucher',
+    voucherHave: 'Já tens um voucher? Usa o código quando reservares a data.',
+    pastEyebrow: 'Edições anteriores',
+    pastH2: 'Já esgotaram',
+    pastP: 'As últimas tardes encheram. Entra na lista para não ficares de fora da próxima.',
+    doneListTitle: 'Estás na lista.',
+    doneList: 'Quando abrirmos novas datas, recebes um email com 48 horas de prioridade.',
+    extraH: 'Ajuda-nos a preparar a tarde (opcional)',
+    extraP: 'Três perguntas rápidas. Podes saltar.',
+    extraSave: 'Enviar respostas',
+    extraSkip: 'Saltar',
+    extraThanks: 'Obrigado. Ficou registado.',
+    lNameOpt: 'Nome (opcional)',
+    qSlotOpt: 'Que horário te dá mais jeito? (opcional)',
     chips: ['Refeição incluída', 'Ao vivo em Lisboa'],
     limited: 'Vagas limitadas',
     inviteTitle: (n: string) => `${n} guardou-te um lugar.`,
     inviteBody: (inv: number, pub: number) => `Com este convite pagas ${inv}€ em vez de ${pub}€, e ficam na mesma estação de grelha.`,
-    cta: 'Entrar na waiting list',
-    ctaNote: 'Não pagas nada para entrar na lista.',
+    cta: 'Avisem-me das próximas datas',
+    ctaNote: 'Entrar na lista é grátis.',
     meetEyebrow: 'O workshop',
     meetH2: 'Conhece o workshop',
-    meetP1: 'Uma tarde de trabalho à volta da grelha: uns acendem, outros cortam, todos provam. O pitmaster vai puxando por ti e, quando dás por isso, estás a discutir o ponto da picanha com alguém que conheceste há uma hora.',
-    meetP2: 'Acaba como acabam os bons churrascos: à mesa longa, com o que grelharam juntos, e com vontade de repetir.',
     stats: [
       ['3 horas', 'ao vivo, em Lisboa'],
       ['Pitmasters', 'da Lisbon BBQ, com anos de brasa e centenas de eventos'],
@@ -71,7 +96,7 @@ const COPY = {
       ['Grupo pequeno', 'para acompanhamento personalizado'],
     ],
     beerH2: 'Aprender, com cerveja na mão',
-    beerP: 'À volta do fogo há sempre trabalho para dividir. Alguém segura a pinça, alguém corta, alguém tem uma opinião sobre o sal. Não há jogos para quebrar o gelo nem rodas de apresentações. Há uma grelha, uma tarefa e uma cerveja. A conversa vem sozinha.',
+    beerP: 'À volta do fogo há sempre trabalho para dividir. Alguém segura a pinça, alguém corta, alguém tem uma opinião sobre o sal. Não há jogos para quebrar o gelo nem rodas de apresentações. Há uma grelha, uma tarefa e uma cerveja. A conversa vem sozinha e acaba, como os bons churrascos, à mesa longa.',
     beerTag: 'Fogo, mesa comprida, telemóvel no bolso.',
     beerAlt: 'Dois homens à grelha: um deita sal grosso na carne, o outro aponta e dá palpite com uma cerveja na mão',
     learnEyebrow: 'O que vais dominar',
@@ -102,7 +127,7 @@ const COPY = {
     included: ['Toda a carne e os acompanhamentos', 'Refeição completa à mesa longa', 'Bebidas: cerveja ou vinho da casa', 'Avental e receita para levar para casa', '1 pitmaster que ensina e acompanha'],
     priceLabel: 'Workshop · por pessoa',
     priceLabelInvite: 'Workshop · com convite',
-    money: (n: number) => `${n}€`,
+    money: (n: number) => `${n} €`,
     insteadOf: (n: number) => `em vez de ${n} euros`,
     vat: 'IVA incluído',
     priceNote: '3 horas de workshop prático, com a refeição completa no fim.',
@@ -121,14 +146,10 @@ const COPY = {
       { q: 'Tenho de falar com toda a gente?', a: 'Não. Ninguém te põe a apresentar-te em voz alta. A conversa nasce do que estás a fazer.' },
       { q: 'Há opção sem carne?', a: 'Este workshop é de carne. Se tiveres alguma restrição alimentar, avisa-nos por email para pitmasters@lisbonbbq.pt.' },
       { q: 'E se chover?', a: 'O espaço tem cobertura, por isso o workshop acontece na mesma.' },
-      { q: 'Posso oferecer?', a: 'Sim. Em breve vamos ter vouchers.' },
+      { q: 'Posso oferecer?', a: 'Sim. O voucher digital custa 110 €, chega por email logo após o pagamento e é válido durante 12 meses. Quem recebe escolhe a data.' },
       { q: 'Política de cancelamento', a: 'Se não puderes vir, o teu lugar é transferível para outra pessoa ou para outra data.' },
     ],
-    calEyebrow: 'Calendário',
-    calH2: 'Workshops recentes',
     calNext: 'Próximo workshop',
-    calMonths: 'Novembro e dezembro',
-    calNextNote: 'Abrem primeiro para a waiting list, com 48 horas de prioridade.',
     soldOut: 'Esgotado',
     calMeta: '3 horas',
     recent: [
@@ -138,11 +159,10 @@ const COPY = {
       { d: '5 setembro', s: 'Churrasco tradicional português' },
     ],
     formEyebrow: 'Lista de espera',
-    formH2: 'Entra na lista',
-    formP: 'Quem está na lista tem 48 horas de prioridade quando abrirmos novos workshops, e recebe vantagens exclusivas por email. Não pagas nada agora.',
+    formH2: 'Avisem-me das próximas datas',
+    formP: 'Só precisamos do teu email. Quando abrirmos novas datas, quem está na lista sabe primeiro e tem 48 horas de prioridade. Não pagas nada agora.',
     doneTitle: (n: string) => `Está feito, ${n}.`,
     doneDup: 'Este email já estava na lista. O teu lugar continua guardado e avisamos-te antes de abrirmos ao público.',
-    doneNew: 'Estás na lista! Avisamos-te 48h antes de abrirmos novas datas de workshop ao público. Entretanto enviámos-te um email com uma pequena surpresa. Vai lá dar uma vista de olhos 🙂',
     inviteBoxTitle: 'Tens um convite para oferecer.',
     inviteBoxText: (inv: number, pub: number) => `Quem se inscrever com o teu link fica na tua estação de grelha, e os dois pagam ${inv}€ em vez de ${pub}€.`,
     inviteBoxMore: (inv: number) => `Vale para quantos camaradas quiseres. Cada um paga ${inv}€, e tu também.`,
@@ -166,7 +186,7 @@ const COPY = {
     consentMid: '. Lê a ',
     consentLink: 'política de privacidade',
     consentAfter: '.',
-    submit: 'Entrar na waiting list',
+    submit: 'Avisem-me das próximas datas',
     sending: 'A guardar…',
     formNote: 'Entrar na lista não garante lugar nem data. Quando as datas abrirem, quem está na lista é avisado primeiro.',
     errMissing: (list: string) => `Falta preencher: ${list}.`,
@@ -201,7 +221,7 @@ const COPY = {
     payNoteInline: 'Pagamento seguro processado pela Stripe. Não guardamos os dados do teu cartão.',
     payNote: 'O pagamento é feito na página segura da Stripe. Se não puderes vir, o lugar é transferível para outra pessoa ou outra data.',
     errBookConsent: 'Para reservar, precisamos que aceites a caixa acima.',
-    errSoldOut: 'Já não há lugares suficientes nesta data. Escolhe menos lugares ou entra na lista de espera.',
+    errSoldOut: 'Já não há lugares suficientes nesta data. Escolhe menos lugares ou pede um aviso das próximas datas.',
     errPay: 'Não conseguimos abrir o pagamento. Tenta outra vez daqui a pouco ou escreve-nos para pitmasters@lisbonbbq.pt.',
     fDate: 'data',
     paidTitle: (n: string) => `Lugar reservado, ${n}!`,
@@ -210,7 +230,7 @@ const COPY = {
     cancelledNote: 'O pagamento não foi concluído e não te cobrámos nada. O lugar continua disponível enquanto houver vagas.',
     futureTag: 'Prioridade exclusiva',
     futureTitle: 'Datas futuras',
-    futureText: 'Nenhuma destas datas dá? Entra na waiting list e sê o primeiro a garantir vaga nas próximas antes de as divulgarmos ao público.',
+    futureText: 'Nenhuma destas datas dá? Entra na lista de espera e sê o primeiro a garantir vaga nas próximas, antes de as divulgarmos ao público.',
     futureCta: 'Quero prioridade',
     altTitle: 'Diz-nos quando te dá jeito. Avisamos-te primeiro, antes de abrirmos ao público.',
     altCancelTitle: 'Esta data não dá? Avisamos-te da próxima.',
@@ -253,17 +273,42 @@ const COPY = {
     heroBadge: 'BBQ workshop · Lisbon',
     heroAlt: 'Four men around a charcoal grill in the late afternoon, with a pitmaster explaining',
     h1: 'Never get the doneness wrong again.',
-    heroP: "Three hours around the fire with people who like what you like. You'll learn to grill the way it's done here, and finish at the long table, eating what you grilled together.",
+    heroP: 'Three hours around the grill, with a pitmaster by your side. At the end, you sit down at the long table to eat what you grilled with the crew.',
+    ctaNotify: 'Tell me about the next dates',
+    ctaGift: (p: string) => `Give a workshop · ${p}`,
+    ctaNotifyNote: "Joining the list is free. You get 48 hours' priority access to new dates.",
+    nextEyebrow: 'Next session',
+    nextTba: 'Next session to be announced',
+    nextTbaNote: "People on the waiting list hear first and get 48 hours' priority.",
+    nextLeft: (n: number) => (n === 1 ? '1 spot available' : `${n} spots available`),
+    voucherEyebrow: 'To give',
+    voucherH2: 'Give a workshop',
+    voucherLine: (p: string) => `Digital voucher for 1 person · ${p}`,
+    voucherP: "You get it by email after payment, ready to print or forward. Valid for 12 months. They pick the date.",
+    voucherInclH: "What's included",
+    voucherIncl: ['3-hour hands-on workshop in Lisbon', 'Meal at the long table', 'Lisbon BBQ apron'],
+    voucherFormH: 'Personalise your voucher',
+    voucherHave: 'Already have a voucher? Use the code when you book your date.',
+    pastEyebrow: 'Past editions',
+    pastH2: 'Already sold out',
+    pastP: "The last afternoons filled up. Join the list so you don't miss the next one.",
+    doneListTitle: "You're on the list.",
+    doneList: "When we open new dates, you'll get an email with 48 hours' priority.",
+    extraH: 'Help us plan the afternoon (optional)',
+    extraP: 'Three quick questions. Feel free to skip.',
+    extraSave: 'Send answers',
+    extraSkip: 'Skip',
+    extraThanks: 'Thanks. Got it.',
+    lNameOpt: 'Name (optional)',
+    qSlotOpt: 'Which day works best for you? (optional)',
     chips: ['Meal included', 'Live in Lisbon'],
     limited: 'Limited spots',
     inviteTitle: (n: string) => `${n} saved you a spot.`,
     inviteBody: (inv: number, pub: number) => `With this invite you pay €${inv} instead of €${pub}, and you stay at the same grill station.`,
-    cta: 'Join the waiting list',
-    ctaNote: "You don't pay anything to join the list.",
+    cta: 'Tell me about the next dates',
+    ctaNote: 'Joining the list is free.',
     meetEyebrow: 'The workshop',
     meetH2: 'Meet the workshop',
-    meetP1: "An afternoon of work around the grill: some light the fire, others cut, everyone tastes. The pitmaster keeps nudging you along and, before you know it, you're arguing about how to cook picanha with someone you met an hour ago.",
-    meetP2: 'It ends the way good barbecues end: at the long table, with what you grilled together, and wanting to do it again.',
     stats: [
       ['3 hours', 'live, in Lisbon'],
       ['Pitmasters', 'from Lisbon BBQ, with years of embers and hundreds of events'],
@@ -271,7 +316,7 @@ const COPY = {
       ['Small group', 'for personal guidance'],
     ],
     beerH2: 'Learn, beer in hand',
-    beerP: "There's always work to share around the fire. Someone holds the tongs, someone cuts, someone has an opinion about the salt. No icebreaker games, no introduction circles. There's a grill, a task and a beer. The conversation takes care of itself.",
+    beerP: "There's always work to share around the fire. Someone holds the tongs, someone cuts, someone has an opinion about the salt. No icebreaker games, no introduction circles. There's a grill, a task and a beer. The conversation takes care of itself and ends, like all good barbecues, at the long table.",
     beerTag: 'Fire, long table, phone in your pocket.',
     beerAlt: 'Two men at the grill: one sprinkles coarse salt on the meat while the other points and gives his opinion, beer in hand',
     learnEyebrow: "What you'll master",
@@ -321,14 +366,10 @@ const COPY = {
       { q: 'Do I have to talk to everyone?', a: 'No. Nobody makes you stand up and introduce yourself. Conversation grows out of what you are doing.' },
       { q: 'Is there a meat-free option?', a: 'This workshop is all about meat. If you have a dietary restriction, let us know by email at pitmasters@lisbonbbq.pt.' },
       { q: 'What if it rains?', a: 'The space is covered, so the workshop goes ahead regardless.' },
-      { q: 'Can I give it as a gift?', a: 'Yes. Vouchers are coming soon.' },
+      { q: 'Can I give it as a gift?', a: 'Yes. The digital voucher costs €110, arrives by email right after payment and is valid for 12 months. They pick the date.' },
       { q: 'Cancellation policy', a: "If you can't make it, your place can be transferred to someone else or to another date." },
     ],
-    calEyebrow: 'Calendar',
-    calH2: 'Recent workshops',
     calNext: 'Next workshop',
-    calMonths: 'November and December',
-    calNextNote: 'They open to the waiting list first, with 48 hours of priority.',
     soldOut: 'Sold out',
     calMeta: '3 hours',
     recent: [
@@ -338,11 +379,10 @@ const COPY = {
       { d: '5 September', s: 'Traditional Portuguese barbecue' },
     ],
     formEyebrow: 'Waiting list',
-    formH2: 'Join the list',
-    formP: 'People on the list get 48 hours of priority when we open new workshops, and receive exclusive perks by email. You pay nothing now.',
+    formH2: 'Tell me about the next dates',
+    formP: "All we need is your email. When we open new dates, people on the list hear first and get 48 hours' priority. You pay nothing now.",
     doneTitle: (n: string) => `You're in, ${n}.`,
     doneDup: 'This email was already on the list. Your spot is still saved and we will let you know before we open to the public.',
-    doneNew: "You're on the list! We'll let you know 48h before we open new workshop dates to the public. In the meantime we've sent you an email with a little surprise. Go take a look 🙂",
     inviteBoxTitle: 'You have an invite to give away.',
     inviteBoxText: (inv: number, pub: number) => `Anyone who signs up with your link joins your grill station, and you both pay €${inv} instead of €${pub}.`,
     inviteBoxMore: (inv: number) => `It works for as many mates as you like. Each pays €${inv}, and so do you.`,
@@ -366,7 +406,7 @@ const COPY = {
     consentMid: '. Read the ',
     consentLink: 'privacy policy',
     consentAfter: '.',
-    submit: 'Join the waiting list',
+    submit: 'Tell me about the next dates',
     sending: 'Saving…',
     formNote: "Joining the list doesn't guarantee a spot or a date. When dates open, people on the list are told first.",
     errMissing: (list: string) => `Please fill in: ${list}.`,
@@ -401,7 +441,7 @@ const COPY = {
     payNoteInline: "Secure payment processed by Stripe. We don't store your card details.",
     payNote: "Payment happens on Stripe's secure page. If you can't make it, your spot can be transferred to someone else or another date.",
     errBookConsent: 'To book, please tick the box above.',
-    errSoldOut: "There aren't enough spots left on this date. Pick fewer spots or join the waiting list.",
+    errSoldOut: "There aren't enough spots left on this date. Pick fewer spots or ask to hear about the next dates.",
     errPay: "We couldn't open the payment. Try again in a moment or write to us at pitmasters@lisbonbbq.pt.",
     fDate: 'date',
     paidTitle: (n: string) => `Spot booked, ${n}!`,
@@ -676,6 +716,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
   const opts = (list: typeof SLOTS) => list.map((o) => ({ value: o.value, label: o[lang] }));
   const formRef = useRef<HTMLElement>(null);
   const bookRef = useRef<HTMLElement>(null);
+  const voucherRef = useRef<HTMLElement>(null);
 
   const params = useMemo(() => new URLSearchParams(typeof window !== 'undefined' ? window.location.search : ''), []);
   const variant = useMemo(() => {
@@ -746,7 +787,23 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
   const [form, setForm] = useState({ name: '', email: '', phone: '', slot: '', exp: '', motive: '', source: '', consent: false, website: '' });
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
-  const [done, setDone] = useState<{ firstName: string; duplicate?: boolean; inviteCode?: string; invitePrice?: number; publicPrice?: number } | null>(null);
+  const [done, setDone] = useState<{ firstName: string; duplicate?: boolean; inviteCode?: string; invitePrice?: number; publicPrice?: number; email?: string } | null>(null);
+  // Passo opcional depois da inscrição: experiência, motivo e origem.
+  const [extra, setExtra] = useState({ exp: '', motive: '', source: '' });
+  const [extraState, setExtraState] = useState<'open' | 'sending' | 'done' | 'skipped'>('open');
+  const sendExtra = async () => {
+    if (!done?.inviteCode || !done.email || (!extra.exp && !extra.motive && !extra.source)) { setExtraState('skipped'); return; }
+    setExtraState('sending');
+    try {
+      await fetch('/api/workshop-waitlist?task=profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ inviteCode: done.inviteCode, email: done.email, experience: extra.exp, motive: extra.motive, heardFrom: extra.source }),
+      });
+      track('workshop_waitlist_profile', { lang, experience: extra.exp || undefined, motive: extra.motive || undefined, source: extra.source || undefined });
+    } catch { /* opcional: falhar aqui não afeta a inscrição */ }
+    setExtraState('done');
+  };
   const [shareNote, setShareNote] = useState('');
   useEffect(() => { setShareNote(''); }, [lang]);
 
@@ -755,6 +812,13 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
   const goForm = (where: string) => {
     track('workshop_cta_click', { where, variant, lang, target: nextEdition ? 'booking' : 'waitlist' });
     (nextEdition ? bookRef : formRef).current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  // «Avisem-me das próximas datas»: com datas à venda abre o registo curto dentro
+  // do bloco de compra; sem datas leva ao formulário da lista de espera.
+  const goNotify = (where: string) => {
+    track('workshop_cta_click', { where, variant, lang, target: 'waitlist' });
+    if (nextEdition) { setAltOpen(true); bookRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    else formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   const ctaLabel = nextEdition ? c.ctaBook : c.cta;
 
@@ -778,7 +842,8 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
 
   // ── Giftbox ──
   const giftReturn = params.get('giftbox');
-  const [mode, setMode] = useState<'book' | 'gift'>(giftReturn ? 'gift' : 'book');
+  // O voucher tem secção própria. O formulário abre ao clicar em «Oferecer workshop».
+  const [giftOpen, setGiftOpen] = useState(!!giftReturn);
   const [gift, setGift] = useState({ buyerName: '', buyerEmail: '', recipientName: '', message: '', consent: false, website: '' });
   const [giftError, setGiftError] = useState('');
   const [giftPaying, setGiftPaying] = useState(false);
@@ -787,8 +852,8 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
   const giftTotal = GIFT_PRICE;
   const openGift = (where: string) => {
     track('workshop_giftbox_click', { where, lang });
-    setMode('gift');
-    setTimeout(() => bookRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    setGiftOpen(true);
+    setTimeout(() => document.getElementById('voucher-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   };
   useEffect(() => {
     const sid = params.get('session_id');
@@ -810,7 +875,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
     return () => { cancelled = true; };
   }, [params, giftReturn, lang]);
   useEffect(() => {
-    if (giftReturn) setTimeout(() => bookRef.current?.scrollIntoView({ block: 'start' }), 300);
+    if (giftReturn) setTimeout(() => voucherRef.current?.scrollIntoView({ block: 'start' }), 300);
   }, [giftReturn]);
   const payGift = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -943,11 +1008,8 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
   const setQ = (k: keyof typeof quick) => (v: any) => { setQuick((q) => ({ ...q, [k]: v })); setQuickError(''); };
   const submitQuick = async (e: React.FormEvent) => {
     e.preventDefault();
-    const missing: string[] = [];
-    if (!quick.name.trim()) missing.push(c.fName);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(quick.email.trim())) missing.push(c.fEmail);
-    if (!quick.slot) missing.push(c.fSlot);
-    if (missing.length) { setQuickError(c.errMissing(missing.join(', '))); return; }
+    // Só o email e o consentimento são obrigatórios.
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(quick.email.trim())) { setQuickError(c.errMissing(c.fEmail)); return; }
     if (!quick.consent) { setQuickError(c.errConsent); return; }
     setQuickSending(true);
     try {
@@ -965,8 +1027,8 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
       if (!r.ok || !d?.ok) throw new Error(d?.error || 'failed');
       identifyLead({ email: quick.email.trim(), name: quick.name.trim() });
       track('workshop_waitlist_submitted', { variant, lang, quick: true, from: returnState === 'cancelada' ? 'checkout_cancelled' : 'booking', slot: quick.slot, invited: !!d.invited, duplicate: !!d.duplicate });
-      setQuickDone(d.firstName || quick.name.trim().split(' ')[0]);
-      setDone({ firstName: d.firstName || quick.name.trim().split(' ')[0], duplicate: d.duplicate, inviteCode: d.inviteCode, invitePrice: d.invitePrice, publicPrice: d.publicPrice });
+      setQuickDone(d.firstName || quick.name.trim().split(' ')[0] || '-');
+      setDone({ firstName: d.firstName || quick.name.trim().split(' ')[0], duplicate: d.duplicate, inviteCode: d.inviteCode, invitePrice: d.invitePrice, publicPrice: d.publicPrice, email: quick.email.trim() });
     } catch {
       setQuickError(c.errSend);
     } finally {
@@ -976,14 +1038,9 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const missing: string[] = [];
-    if (!form.name.trim()) missing.push(c.fName);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) missing.push(c.fEmail);
-    if (form.phone.replace(/\D/g, '').length < 9) missing.push(c.fPhone);
-    if (!form.slot) missing.push(c.fSlot);
-    if (!form.exp) missing.push(c.fExp);
-    if (!form.motive) missing.push(c.fMotive);
-    if (missing.length) { setError(c.errMissing(missing.join(', '))); return; }
+    // Primeiro passo: só email e consentimento são obrigatórios. Nome e horário são
+    // opcionais; experiência, motivo e origem ficam para depois (passo opcional).
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) { setError(c.errMissing(c.fEmail)); return; }
     if (!form.consent) { setError(c.errConsent); return; }
 
     setSending(true);
@@ -992,8 +1049,8 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: form.name, email: form.email, phone: form.phone,
-          preferredSlot: form.slot, experience: form.exp, motive: form.motive, heardFrom: form.source,
+          name: form.name, email: form.email,
+          preferredSlot: form.slot,
           consent: form.consent, website: form.website, lang,
           priceVariant: variant, inviteCode: invite ? inviteCode : undefined,
           utm, landingUrl: window.location.href, referrer: document.referrer || undefined,
@@ -1001,9 +1058,9 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
       });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d?.ok) throw new Error(d?.error || 'failed');
-      identifyLead({ email: form.email.trim(), name: form.name.trim(), phone: form.phone.trim() });
-      track('workshop_waitlist_submitted', { variant, lang, invited: !!d.invited, motive: form.motive, experience: form.exp, duplicate: !!d.duplicate });
-      setDone({ firstName: d.firstName || form.name.trim().split(' ')[0], duplicate: d.duplicate, inviteCode: d.inviteCode, invitePrice: d.invitePrice, publicPrice: d.publicPrice });
+      identifyLead({ email: form.email.trim(), name: form.name.trim() || undefined });
+      track('workshop_waitlist_submitted', { variant, lang, invited: !!d.invited, slot: form.slot || undefined, has_name: !!form.name.trim(), duplicate: !!d.duplicate });
+      setDone({ firstName: d.firstName || form.name.trim().split(' ')[0], duplicate: d.duplicate, inviteCode: d.inviteCode, invitePrice: d.invitePrice, publicPrice: d.publicPrice, email: form.email.trim() });
       formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch {
       setError(c.errSend);
@@ -1092,15 +1149,33 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
         {/* Computador: escuro à esquerda (texto), limpo à direita (grupo e brasa). Telemóvel: o texto ocupa a largura toda, por isso escurece de baixo para cima. */}
         <div className="absolute inset-0 hidden md:block" style={{ background: 'linear-gradient(to right, rgba(26,26,26,0.92) 0%, rgba(26,26,26,0.7) 35%, rgba(26,26,26,0.15) 65%, rgba(26,26,26,0) 100%), linear-gradient(to top, rgba(26,26,26,0.85) 0%, rgba(26,26,26,0) 45%)' }} />
         <div className="absolute inset-0 md:hidden" style={{ background: 'linear-gradient(to top, rgba(26,26,26,0.95) 0%, rgba(26,26,26,0.8) 45%, rgba(26,26,26,0.25) 80%, rgba(26,26,26,0.1) 100%)' }} />
-        <div className="relative max-w-6xl mx-auto px-5 pb-16 min-h-[40rem] md:min-h-[40rem] pt-48 md:pt-8 flex flex-col justify-end gap-6">
-          <div className="flex flex-col gap-6 max-w-[46rem]">
-            <div>
+        {/* Primeiro ecrã compacto: os dois botões ficam logo a seguir ao título, para
+            continuarem à vista com o aviso de cookies aberto (telemóvel e portátil). */}
+        <div className="relative max-w-6xl mx-auto px-5 pb-10 md:pb-12 pt-6 md:pt-10 md:min-h-[36rem] flex flex-col justify-end">
+          <div className="flex flex-col gap-4 md:gap-5 max-w-[52rem]">
+            <div className="max-[379px]:hidden">
               <span className="inline-block bg-bbq-yellow text-bbq-black border-2 border-bbq-black shadow-hard-sm px-3 py-1 font-black text-[10px] tracking-[0.05em] uppercase">{c.heroBadge}</span>
             </div>
-            <h1 className="m-0 font-black uppercase tracking-tighter leading-[0.92] text-[clamp(2.75rem,9vw,6.5rem)]" style={{ textShadow: '6px 6px 0 #1a1a1a' }}>
+            <h1 className="m-0 font-black uppercase tracking-tighter leading-[0.92] text-[clamp(2.25rem,7.5vw,5.25rem)]" style={{ textShadow: '5px 5px 0 #1a1a1a' }}>
               {c.h1}
             </h1>
-            <p className="m-0 text-xl leading-snug font-medium max-w-xl">
+            {invite && (
+              <div role="status" className="bg-bbq-yellow text-bbq-black border-4 border-bbq-black shadow-hard p-4 max-w-xl">
+                <p className="m-0 font-black uppercase text-lg leading-tight">{c.inviteTitle(invite.firstName)}</p>
+                <p className="m-0 mt-1 font-bold">{c.inviteBody(invite.invitePrice, invite.publicPrice)}</p>
+              </div>
+            )}
+            {/* Dois caminhos lado a lado: aviso das próximas datas (ou reserva, se houver data aberta) e voucher */}
+            <div className="flex flex-col gap-2">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch gap-3">
+                {nextEdition
+                  ? <Btn onClick={() => goForm('hero')} className="!text-[0.875rem] sm:!text-base !tracking-normal sm:!tracking-wider !px-4 sm:!px-5 !py-3 !min-h-[52px]">{c.ctaBook}</Btn>
+                  : <Btn onClick={() => goNotify('hero')} className="!text-[0.875rem] sm:!text-base !tracking-normal sm:!tracking-wider !px-4 sm:!px-5 !py-3 !min-h-[52px]">{c.ctaNotify}</Btn>}
+                <Btn variant="dark" onClick={() => openGift('hero')} className="!border-bbq-cream !text-[0.875rem] sm:!text-base !tracking-normal sm:!tracking-wider !px-4 sm:!px-5 !py-3 !min-h-[52px]">{c.ctaGift(c.money(GIFT_PRICE))}</Btn>
+              </div>
+              {!nextEdition && <p className="m-0 text-sm md:text-[0.9375rem] font-bold text-bbq-cream/90 max-w-xl">{c.ctaNotifyNote}</p>}
+            </div>
+            <p className="m-0 text-lg md:text-xl leading-snug font-medium max-w-xl">
               {c.heroP}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -1109,28 +1184,41 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
               ))}
               <span className="bg-bbq-yellow text-bbq-black border-2 border-bbq-yellow px-3 py-1.5 font-black text-[0.8125rem] tracking-[0.08em] uppercase">{c.limited}</span>
             </div>
-            {invite && (
-              <div role="status" className="bg-bbq-yellow text-bbq-black border-4 border-bbq-black shadow-hard p-4 max-w-xl">
-                <p className="m-0 font-black uppercase text-lg leading-tight">{c.inviteTitle(invite.firstName)}</p>
-                <p className="m-0 mt-1 font-bold">{c.inviteBody(invite.invitePrice, invite.publicPrice)}</p>
-              </div>
-            )}
-            <div className="flex flex-wrap items-center gap-4">
-              <Btn onClick={() => goForm('hero')}>{ctaLabel}</Btn>
-              {!nextEdition && <span className="text-sm font-bold text-gray-400">{c.ctaNote}</span>}
-            </div>
           </div>
+        </div>
+      </section>
+
+      {/* PRÓXIMA SESSÃO: data real quando existe, «por anunciar» quando não */}
+      <section aria-label={c.nextEyebrow} className="bg-bbq-yellow text-bbq-black border-b-4 border-bbq-black">
+        <div className="max-w-6xl mx-auto px-5 py-6 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+          <div className="flex flex-col gap-1 flex-1 min-w-0">
+            <span className="font-black text-xs tracking-[0.1em] uppercase text-bbq-red">{c.nextEyebrow}</span>
+            {nextEdition ? (
+              <>
+                <span className="text-2xl md:text-3xl leading-none font-black uppercase tracking-tight">{edWhen(nextEdition, L)}</span>
+                <span className="font-bold leading-snug">
+                  {[nextEdition.location, c.money(nextEdition.price), c.nextLeft(shownLeft(nextEdition.left))].filter(Boolean).join(' · ')}
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="text-2xl md:text-3xl leading-none font-black uppercase tracking-tight">{c.nextTba}</span>
+                <span className="font-bold leading-snug">{c.nextTbaNote}</span>
+              </>
+            )}
+          </div>
+          {nextEdition
+            ? <Btn variant="dark" onClick={() => goForm('next_strip')}>{c.ctaBook}</Btn>
+            : <Btn variant="dark" onClick={() => goNotify('next_strip')}>{c.ctaNotify}</Btn>}
         </div>
       </section>
 
       {/* CONHECE O WORKSHOP */}
       <section id="workshop" className="bg-bbq-cream text-bbq-black border-b-4 border-bbq-yellow">
-        <div className="max-w-6xl mx-auto px-5 py-20 flex flex-col gap-10">
+        <div className="max-w-6xl mx-auto px-5 py-16 flex flex-col gap-10">
           <div className="flex flex-col gap-4 max-w-[46rem]">
             <Eyebrow color="text-bbq-red">{c.meetEyebrow}</Eyebrow>
             <H2>{c.meetH2}</H2>
-            <p className="m-0 text-lg leading-relaxed">{c.meetP1}</p>
-            <p className="m-0 text-lg leading-relaxed">{c.meetP2}</p>
           </div>
           <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(13rem, 1fr))' }}>
             {c.stats.map(([t, d]) => (
@@ -1158,55 +1246,6 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
             alt={c.beerAlt}
             className="w-full h-[28rem] object-cover border-4 border-bbq-black shadow-hard"
             style={{ objectPosition: 'center 40%' }}
-            loading="lazy"
-          />
-        </div>
-      </section>
-
-      {/* O QUE VAIS DOMINAR */}
-      <section className="max-w-6xl mx-auto px-5 py-20 flex flex-col gap-10">
-        <div className="flex flex-col gap-4 max-w-[44rem]">
-          <Eyebrow>{c.learnEyebrow}</Eyebrow>
-          <H2>{c.learnH2}</H2>
-          <p className="m-0 text-lg leading-normal">{c.learnP}</p>
-        </div>
-        <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(16rem, 100%), 1fr))' }}>
-          {c.learn.map((l, i) => (
-            <div key={l.t} className="border-4 border-bbq-cream p-6 flex flex-col gap-2">
-              <span aria-hidden="true" className="text-5xl leading-none font-black text-bbq-yellow">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="m-0 text-xl font-black uppercase tracking-tight">{l.t}</h3>
-              <p className="m-0 leading-normal">{l.d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* COMO CORRE A TARDE */}
-      <section className="bg-bbq-cream text-bbq-black border-y-4 border-bbq-yellow">
-        <div className="max-w-6xl mx-auto px-5 py-20 flex flex-col gap-10">
-          <div className="flex flex-col gap-4">
-            <Eyebrow color="text-bbq-red">{c.flowEyebrow}</Eyebrow>
-            <H2>{c.flowH2}</H2>
-          </div>
-          <ol className="m-0 p-0 list-none grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(11rem, 100%), 1fr))' }}>
-            {c.steps.map((s, i) => {
-              const last = i === c.steps.length - 1;
-              return (
-                <li key={s.t} className={`${last ? 'bg-bbq-yellow' : 'bg-white'} border-4 border-bbq-black shadow-hard p-5 flex flex-col gap-2`}>
-                  <span className={`text-4xl leading-none font-black ${last ? 'text-bbq-black' : 'text-bbq-red'}`}>{i + 1}</span>
-                  <h3 className="m-0 text-lg font-black uppercase">{s.t}</h3>
-                  <p className="m-0 leading-normal">{s.d}</p>
-                </li>
-              );
-            })}
-          </ol>
-          <img
-            src={`${IMG}/mesa-longa-1400.webp`}
-            srcSet={`${IMG}/mesa-longa-800.webp 800w, ${IMG}/mesa-longa-1400.webp 1400w`}
-            sizes="(min-width: 1152px) 1152px, 100vw"
-            alt={c.tableAlt}
-            className="w-full h-[22rem] object-cover border-4 border-bbq-black shadow-hard"
-            style={{ filter: 'saturate(1.15) sepia(0.12) contrast(1.05)' }}
             loading="lazy"
           />
         </div>
@@ -1260,6 +1299,138 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
         </div>
       </section>
 
+      {/* O QUE VAIS DOMINAR */}
+      <section className="max-w-6xl mx-auto px-5 py-20 flex flex-col gap-10">
+        <div className="flex flex-col gap-4 max-w-[44rem]">
+          <Eyebrow>{c.learnEyebrow}</Eyebrow>
+          <H2>{c.learnH2}</H2>
+          <p className="m-0 text-lg leading-normal">{c.learnP}</p>
+        </div>
+        <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(16rem, 100%), 1fr))' }}>
+          {c.learn.map((l, i) => (
+            <div key={l.t} className="border-4 border-bbq-cream p-6 flex flex-col gap-2">
+              <span aria-hidden="true" className="text-5xl leading-none font-black text-bbq-yellow">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="m-0 text-xl font-black uppercase tracking-tight">{l.t}</h3>
+              <p className="m-0 leading-normal">{l.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* COMO CORRE A TARDE */}
+      <section className="bg-bbq-cream text-bbq-black border-y-4 border-bbq-yellow">
+        <div className="max-w-6xl mx-auto px-5 py-20 flex flex-col gap-10">
+          <div className="flex flex-col gap-4">
+            <Eyebrow color="text-bbq-red">{c.flowEyebrow}</Eyebrow>
+            <H2>{c.flowH2}</H2>
+          </div>
+          <ol className="m-0 p-0 list-none grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(11rem, 100%), 1fr))' }}>
+            {c.steps.map((s, i) => {
+              const last = i === c.steps.length - 1;
+              return (
+                <li key={s.t} className={`${last ? 'bg-bbq-yellow' : 'bg-white'} border-4 border-bbq-black shadow-hard p-5 flex flex-col gap-2`}>
+                  <span className={`text-4xl leading-none font-black ${last ? 'text-bbq-black' : 'text-bbq-red'}`}>{i + 1}</span>
+                  <h3 className="m-0 text-lg font-black uppercase">{s.t}</h3>
+                  <p className="m-0 leading-normal">{s.d}</p>
+                </li>
+              );
+            })}
+          </ol>
+          <img
+            src={`${IMG}/mesa-longa-1400.webp`}
+            srcSet={`${IMG}/mesa-longa-800.webp 800w, ${IMG}/mesa-longa-1400.webp 1400w`}
+            sizes="(min-width: 1152px) 1152px, 100vw"
+            alt={c.tableAlt}
+            className="w-full h-[22rem] object-cover border-4 border-bbq-black shadow-hard"
+            style={{ filter: 'saturate(1.15) sepia(0.12) contrast(1.05)' }}
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      {/* VOUCHER PARA OFERECER: secção própria, fora das edições esgotadas */}
+      <section id="voucher" ref={voucherRef} className="bg-bbq-black text-bbq-cream border-t-4 border-bbq-yellow scroll-mt-24">
+        <div className="max-w-6xl mx-auto px-5 py-20 grid gap-10 items-start" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(20rem, 100%), 1fr))' }}>
+          <div className="flex flex-col gap-6">
+            <Eyebrow>{c.voucherEyebrow}</Eyebrow>
+            <H2>{c.voucherH2}</H2>
+            <div className="flex gap-6 items-center flex-wrap">
+              <img src={GIFT_IMG} alt={c.giftAlt} width={600} height={625} loading="lazy" className="w-40 sm:w-48 h-auto flex-none" />
+              <div className="flex flex-col gap-3 flex-1 min-w-[14rem]">
+                <p className="m-0 text-2xl leading-tight font-black uppercase tracking-tight text-bbq-yellow">{c.voucherLine(c.money(GIFT_PRICE))}</p>
+                <p className="m-0 text-[1.0625rem] leading-normal font-medium">{c.voucherP}</p>
+              </div>
+            </div>
+            <div className="flex flex-col gap-3">
+              <span className="font-black text-sm tracking-[0.1em] uppercase">{c.voucherInclH}</span>
+              <ul className="m-0 p-0 list-none flex flex-col gap-2 text-[1.0625rem] leading-snug">
+                {c.voucherIncl.map((x) => (
+                  <li key={x} className="flex gap-3 items-baseline"><span aria-hidden="true" className="text-bbq-yellow font-black">+</span><span>{x}</span></li>
+                ))}
+              </ul>
+            </div>
+            {!giftOpen && (
+              <div><Btn onClick={() => openGift('voucher_section')}>{c.ctaGift(c.money(GIFT_PRICE))}</Btn></div>
+            )}
+            <p className="m-0 text-sm leading-normal text-white/70">{c.voucherHave}</p>
+          </div>
+
+          {giftOpen && (
+            <div id="voucher-form" className="flex flex-col gap-6 border-4 border-bbq-cream p-6 scroll-mt-24">
+              {giftReturn === 'cancelada' && !giftDone && (
+                <p role="status" className="m-0 px-4 py-3 border-4 border-bbq-yellow font-bold leading-snug">{c.giftCancelled}</p>
+              )}
+              {giftDone ? (
+                <div role="status" className="bg-bbq-yellow text-bbq-black border-4 border-bbq-cream p-8 flex flex-col gap-3" style={{ boxShadow: '6px 6px 0 0 #d91a2a' }}>
+                  {giftDone.status === 'paid' ? (
+                    <>
+                      <span className="text-3xl font-black uppercase tracking-tight">{c.giftOkTitle(giftDone.firstName)}</span>
+                      <p className="m-0 text-lg leading-normal font-bold">{c.giftOkBody}</p>
+                    </>
+                  ) : (
+                    <p className="m-0 text-lg leading-normal font-bold">{c.giftPending}</p>
+                  )}
+                </div>
+              ) : (
+                <form onSubmit={payGift} noValidate className="flex flex-col gap-6">
+                  <span className="text-2xl leading-tight font-black uppercase tracking-tight">{c.voucherFormH}</span>
+                  <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                    <label>Website<input tabIndex={-1} autoComplete="off" value={gift.website} onChange={(e) => setG('website')(e.target.value)} /></label>
+                  </div>
+                  <label className="flex flex-col gap-2">
+                    <span className="font-black text-sm tracking-[0.1em] uppercase">{c.gRecipient}</span>
+                    <input className={inputCls} type="text" placeholder={c.gRecipientPh} value={gift.recipientName} onChange={(e) => setG('recipientName')(e.target.value)} />
+                  </label>
+                  <label className="flex flex-col gap-2">
+                    <span className="font-black text-sm tracking-[0.1em] uppercase">{c.gMessage}</span>
+                    <textarea className={`${inputCls} min-h-[96px] text-lg`} maxLength={300} placeholder={c.gMessagePh} value={gift.message} onChange={(e) => setG('message')(e.target.value)} />
+                  </label>
+                  <label className="flex flex-col gap-2">
+                    <span className="font-black text-sm tracking-[0.1em] uppercase">{c.gBuyer}</span>
+                    <input className={inputCls} type="text" autoComplete="name" placeholder={c.phName} value={gift.buyerName} onChange={(e) => setG('buyerName')(e.target.value)} />
+                  </label>
+                  <label className="flex flex-col gap-2">
+                    <span className="font-black text-sm tracking-[0.1em] uppercase">{c.gBuyerEmail}</span>
+                    <input className={inputCls} type="email" autoComplete="email" inputMode="email" placeholder="nome@email.pt" value={gift.buyerEmail} onChange={(e) => setG('buyerEmail')(e.target.value)} />
+                  </label>
+                  <label className="flex gap-3 items-start cursor-pointer leading-normal text-[0.9375rem]">
+                    <input type="checkbox" checked={gift.consent} onChange={(e) => setG('consent')(e.target.checked)} className="w-6 h-6 m-0 flex-none accent-[#f4b41a]" />
+                    <span>{c.gConsent}<a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-bbq-yellow underline">{c.consentLink}</a>.</span>
+                  </label>
+                  {giftError && <p role="alert" className="m-0 px-4 py-3 border-4 border-bbq-yellow font-bold leading-snug">{giftError}</p>}
+                  {payStage?.kind === 'gift' ? (
+                    <EmbeddedPay clientSecret={payStage.clientSecret} amount={c.money(payStage.amount)} lang={lang} email={gift.buyerEmail.trim()} labels={payLabels} onChange={() => setPayStage(null)} />
+                  ) : (
+                    <div><Btn type="submit" disabled={giftPaying} style={{ boxShadow: '4px 4px 0 0 #d91a2a' }}>{giftPaying ? c.paying : c.pay(c.money(giftTotal))}</Btn></div>
+                  )}
+                  <p className="m-0 text-sm leading-normal text-white/80">{c.gNote}</p>
+                </form>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+
       {/* FAQ */}
       <section id="faq" className="bg-bbq-cream text-bbq-black border-t-4 border-bbq-yellow">
         <div className="max-w-3xl mx-auto px-5 py-20 flex flex-col gap-8">
@@ -1286,48 +1457,35 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
         </div>
       </section>
 
-      {/* WORKSHOPS RECENTES */}
-      <section id="calendario" className="bg-bbq-cream text-bbq-black border-t-4 border-bbq-yellow">
-        <div className="max-w-6xl mx-auto px-5 py-20 flex flex-col gap-8">
-          <div className="flex flex-col gap-4 max-w-[44rem]">
-            <Eyebrow color="text-bbq-red">{c.calEyebrow}</Eyebrow>
-            <H2>{c.calH2}</H2>
+      {/* EDIÇÕES ANTERIORES: prova de procura, secundária */}
+      <section id="calendario" className="border-t-4 border-bbq-cream">
+        <div className="max-w-6xl mx-auto px-5 py-14 flex flex-col gap-6">
+          <div className="flex flex-col gap-3 max-w-[44rem]">
+            <Eyebrow>{c.pastEyebrow}</Eyebrow>
+            <h2 className="m-0 font-black uppercase leading-none tracking-tighter text-[clamp(1.75rem,4vw,2.5rem)]">{c.pastH2}</h2>
+            <p className="m-0 leading-normal text-bbq-cream/80">{c.pastP}</p>
           </div>
-          <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(14rem, 100%), 1fr))' }}>
-            {(openEditions.length ? openEditions : [null]).map((ed) => (
-              <div key={ed ? ed.id : 'next'} className="bg-bbq-red text-white border-4 border-bbq-black shadow-hard p-5 flex flex-col gap-3">
-                <span className="font-black text-xs tracking-[0.1em] uppercase">{c.calNext}</span>
-                <span className="text-2xl leading-tight font-black uppercase tracking-tight">{ed ? edDay(ed, L) : c.calMonths}</span>
-                <span className="font-bold text-[0.9375rem] leading-snug">{ed ? `${lang === 'en' ? ed.titleEn : ed.titlePt} · ${hour(ed.startTime)}–${hour(ed.endTime)}` : c.calNextNote}</span>
-                <button type="button" onClick={() => { if (ed) { setMode('book'); setBook((b) => ({ ...b, editionId: ed.id })); } goForm('calendar'); }} className="mt-auto self-start bg-bbq-yellow text-bbq-black border-2 border-bbq-black shadow-hard-sm px-4 py-2 min-h-[44px] font-black text-xs tracking-[0.1em] uppercase">{ed ? c.calBook : c.cta}</button>
-              </div>
-            ))}
+          <div className="grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(13rem, 100%), 1fr))' }}>
             {c.recent.map((r) => (
-              <div key={r.d} className="bg-white border-4 border-bbq-black p-5 flex flex-col gap-3">
+              <div key={r.d} className="border-2 border-bbq-cream/40 p-4 flex flex-col gap-2">
                 <div className="flex justify-between items-start gap-3">
-                  <span className="text-2xl leading-none font-black uppercase tracking-tight">{r.d}</span>
-                  <span className="flex-none bg-bbq-red text-white px-2 py-1 font-black text-xs tracking-[0.08em] uppercase">{c.soldOut}</span>
+                  <span className="text-xl leading-none font-black uppercase tracking-tight">{r.d}</span>
+                  <span className="flex-none bg-bbq-red text-white px-2 py-1 font-black text-[0.6875rem] tracking-[0.08em] uppercase">{c.soldOut}</span>
                 </div>
-                <span className="font-black uppercase leading-tight">{r.s}</span>
-                <span className="font-bold text-sm text-gray-600">{c.calMeta}</span>
+                <span className="font-bold uppercase text-sm leading-tight text-bbq-cream/80">{r.s} · {c.calMeta}</span>
               </div>
             ))}
-            {/* Giftbox: ocupa duas colunas a partir de md, imagem à esquerda e texto à direita */}
-            <div className="md:col-span-2 bg-bbq-black text-bbq-cream border-4 border-bbq-black shadow-hard p-5 flex flex-col sm:flex-row items-center gap-5">
-              <img src={GIFT_IMG} alt={c.giftAlt} width={600} height={625} loading="lazy" className="h-44 sm:h-48 w-auto object-contain flex-none" />
-              <div className="flex flex-col gap-3 self-stretch justify-center flex-1 min-w-0">
-                <span className="text-2xl leading-none font-black uppercase tracking-tight text-bbq-yellow">{c.calGiftTag}</span>
-                <span className="text-xl font-black uppercase leading-tight">{c.calGiftTitle}</span>
-                <span className="font-bold text-sm text-gray-300 leading-snug">{c.calGiftNote}</span>
-                <button type="button" onClick={() => openGift('calendar')} className="mt-2 self-start bg-bbq-yellow text-bbq-black border-2 border-bbq-cream px-5 py-2 min-h-[44px] font-black text-xs tracking-[0.1em] uppercase">{c.calGiftCta}</button>
-              </div>
-            </div>
+          </div>
+          <div>
+            <button type="button" onClick={() => (nextEdition ? goForm('past') : goNotify('past'))} className="font-black text-sm tracking-[0.1em] uppercase text-bbq-yellow underline underline-offset-4">
+              {nextEdition ? c.ctaBook : c.ctaNotify} →
+            </button>
           </div>
         </div>
       </section>
 
       {/* DATAS E RESERVA (pagamento Stripe) */}
-      {(nextEdition || paid || returnState || mode === 'gift' || giftReturn) && (
+      {(nextEdition || paid || returnState) && (
         <section id="datas" ref={bookRef} className="bg-bbq-black text-white border-t-4 border-bbq-yellow scroll-mt-24">
           <div className="max-w-2xl mx-auto px-5 py-20 flex flex-col gap-8">
             <div className="flex flex-col gap-4">
@@ -1352,80 +1510,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
               <p role="status" className="m-0 px-4 py-3 border-4 border-bbq-yellow font-bold leading-snug">{c.cancelledNote}</p>
             )}
 
-            {nextEdition && !paid && (
-              <div role="tablist" className="grid grid-cols-2 border-4 border-bbq-cream">
-                {(['book', 'gift'] as const).map((m) => (
-                  <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => { setMode(m); if (m === 'gift') track('workshop_giftbox_click', { where: 'tab', lang }); }}
-                    className={`min-h-[52px] px-3 font-black uppercase tracking-wider text-sm ${mode === m ? 'bg-bbq-yellow text-bbq-black' : 'bg-transparent text-white hover:text-bbq-yellow'}`}>
-                    {m === 'book' ? c.modeBook : c.modeGift}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {mode === 'gift' && (
-              <div className="flex flex-col gap-6">
-                {giftReturn === 'cancelada' && !giftDone && (
-                  <p role="status" className="m-0 px-4 py-3 border-4 border-bbq-yellow font-bold leading-snug">{c.giftCancelled}</p>
-                )}
-                {giftDone ? (
-                  <div role="status" className="bg-bbq-yellow text-bbq-black border-4 border-bbq-cream p-8 flex flex-col gap-3" style={{ boxShadow: '6px 6px 0 0 #d91a2a' }}>
-                    {giftDone.status === 'paid' ? (
-                      <>
-                        <span className="text-3xl font-black uppercase tracking-tight">{c.giftOkTitle(giftDone.firstName)}</span>
-                        <p className="m-0 text-lg leading-normal font-bold">{c.giftOkBody}</p>
-                      </>
-                    ) : (
-                      <p className="m-0 text-lg leading-normal font-bold">{c.giftPending}</p>
-                    )}
-                  </div>
-                ) : (
-                  <form onSubmit={payGift} noValidate className="flex flex-col gap-6">
-                    <div className="flex gap-5 items-center flex-wrap">
-                      <img src={GIFT_IMG} alt={c.giftAlt} width={600} height={625} loading="lazy" className="w-32 h-auto block flex-none" />
-                      <div className="flex flex-col gap-2 flex-1 min-w-[14rem]">
-                        <span className="text-2xl leading-tight font-black uppercase tracking-tight">{c.giftH}</span>
-                        <p className="m-0 leading-normal font-medium">{c.giftP}</p>
-                      </div>
-                    </div>
-                    <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
-                      <label>Website<input tabIndex={-1} autoComplete="off" value={gift.website} onChange={(e) => setG('website')(e.target.value)} /></label>
-                    </div>
-                    <label className="flex flex-col gap-2">
-                      <span className="font-black text-sm tracking-[0.1em] uppercase">{c.gRecipient}</span>
-                      <input className={inputCls} type="text" placeholder={c.gRecipientPh} value={gift.recipientName} onChange={(e) => setG('recipientName')(e.target.value)} />
-                    </label>
-                    <label className="flex flex-col gap-2">
-                      <span className="font-black text-sm tracking-[0.1em] uppercase">{c.gMessage}</span>
-                      <textarea className={`${inputCls} min-h-[96px] text-lg`} maxLength={300} placeholder={c.gMessagePh} value={gift.message} onChange={(e) => setG('message')(e.target.value)} />
-                    </label>
-                    <div className="grid gap-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(15rem, 100%), 1fr))' }}>
-                      <label className="flex flex-col gap-2">
-                        <span className="font-black text-sm tracking-[0.1em] uppercase">{c.gBuyer}</span>
-                        <input className={inputCls} type="text" autoComplete="name" placeholder={c.phName} value={gift.buyerName} onChange={(e) => setG('buyerName')(e.target.value)} />
-                      </label>
-                      <label className="flex flex-col gap-2">
-                        <span className="font-black text-sm tracking-[0.1em] uppercase">{c.gBuyerEmail}</span>
-                        <input className={inputCls} type="email" autoComplete="email" inputMode="email" placeholder="nome@email.pt" value={gift.buyerEmail} onChange={(e) => setG('buyerEmail')(e.target.value)} />
-                      </label>
-                    </div>
-                    <label className="flex gap-3 items-start cursor-pointer leading-normal text-[0.9375rem]">
-                      <input type="checkbox" checked={gift.consent} onChange={(e) => setG('consent')(e.target.checked)} className="w-6 h-6 m-0 flex-none accent-[#f4b41a]" />
-                      <span>{c.gConsent}<a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-bbq-yellow underline">{c.consentLink}</a>.</span>
-                    </label>
-                    {giftError && <p role="alert" className="m-0 px-4 py-3 border-4 border-bbq-yellow font-bold leading-snug">{giftError}</p>}
-                    {payStage?.kind === 'gift' ? (
-                      <EmbeddedPay clientSecret={payStage.clientSecret} amount={c.money(payStage.amount)} lang={lang} email={gift.buyerEmail.trim()} labels={payLabels} onChange={() => setPayStage(null)} />
-                    ) : (
-                      <div><Btn type="submit" disabled={giftPaying} style={{ boxShadow: '4px 4px 0 0 #d91a2a' }}>{giftPaying ? c.paying : c.pay(c.money(giftTotal))}</Btn></div>
-                    )}
-                    <p className="m-0 text-sm leading-normal text-white/80">{c.gNote}</p>
-                  </form>
-                )}
-              </div>
-            )}
-
-            {nextEdition && mode === 'book' && (
+            {nextEdition && (
               <>
                 <fieldset className="flex flex-col gap-3 border-0 p-0 m-0">
                   <legend className="font-black text-sm tracking-[0.1em] uppercase mb-2">{c.qDate}</legend>
@@ -1476,7 +1561,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
                   </button>
                   {altOpen && (quickDone ? (
                   <div className="flex flex-col gap-4">
-                    <p role="status" className="m-0 font-bold leading-snug">{c.altDone(quickDone)}</p>
+                    <p role="status" className="m-0 font-bold leading-snug">{done?.duplicate ? c.doneDup : `${c.doneListTitle} ${c.doneList}`}</p>
                     {renderShare()}
                   </div>
                 ) : (
@@ -1486,11 +1571,11 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
                       <label>Website<input tabIndex={-1} autoComplete="off" value={quick.website} onChange={(e) => setQ('website')(e.target.value)} /></label>
                     </div>
                     <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(13rem, 100%), 1fr))' }}>
-                      <input aria-label={c.lName} className={inputCls} type="text" autoComplete="name" placeholder={c.phName} value={quick.name} onChange={(e) => setQ('name')(e.target.value)} />
                       <input aria-label={c.lEmail} className={inputCls} type="email" autoComplete="email" inputMode="email" placeholder="nome@email.pt" value={quick.email} onChange={(e) => setQ('email')(e.target.value)} />
+                      <input aria-label={c.lNameOpt} className={inputCls} type="text" autoComplete="name" placeholder={c.lNameOpt} value={quick.name} onChange={(e) => setQ('name')(e.target.value)} />
                     </div>
                     <fieldset className="flex flex-col gap-2 border-0 p-0 m-0">
-                      <legend className="font-black text-sm tracking-[0.1em] uppercase mb-2">{c.altSlot}</legend>
+                      <legend className="font-black text-sm tracking-[0.1em] uppercase mb-2">{c.qSlotOpt}</legend>
                       <div className="flex flex-wrap gap-2">
                         {SLOTS.map((o) => (
                           <button key={o.value} type="button" aria-pressed={quick.slot === o.value} onClick={() => setQ('slot')(o.value)}
@@ -1602,11 +1687,34 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
           {done ? (
             <>
               <div role="status" className="bg-bbq-yellow text-bbq-black border-4 border-bbq-cream p-8 flex flex-col gap-3" style={{ boxShadow: '8px 8px 0 0 #d91a2a' }}>
-                <span className="text-3xl font-black uppercase tracking-tight">{c.doneTitle(done.firstName)}</span>
+                <span className="text-3xl font-black uppercase tracking-tight">{done.duplicate ? c.doneTitle(done.firstName || '').replace(/, \.$/, '.') : c.doneListTitle}</span>
                 <p className="m-0 text-lg leading-normal font-bold">
-                  {done.duplicate ? c.doneDup : c.doneNew}
+                  {done.duplicate ? c.doneDup : c.doneList}
                 </p>
               </div>
+              {/* Passo opcional: as perguntas que saíram do primeiro passo */}
+              {!done.duplicate && done.inviteCode && (extraState === 'open' || extraState === 'sending') && (
+                <div className="border-4 border-bbq-cream p-6 flex flex-col gap-5">
+                  <div className="flex flex-col gap-1">
+                    <span className="font-black uppercase text-xl leading-tight">{c.extraH}</span>
+                    <span className="text-sm text-bbq-cream/80">{c.extraP}</span>
+                  </div>
+                  <Choice label={c.qExp} options={opts(LEVELS)} value={extra.exp} onChange={(v) => setExtra((x) => ({ ...x, exp: v }))} />
+                  <Choice label={c.qMotive} options={opts(MOTIVES)} value={extra.motive} onChange={(v) => setExtra((x) => ({ ...x, motive: v }))} />
+                  <label className="flex flex-col gap-2">
+                    <span className="font-black text-sm tracking-[0.1em] uppercase">{c.qSource}</span>
+                    <select className={`${inputCls} min-h-[64px] text-lg rounded-none`} value={extra.source} onChange={(e) => setExtra((x) => ({ ...x, source: e.target.value }))}>
+                      <option value="">{c.pickOne}</option>
+                      {SOURCES.map((o) => <option key={o.value} value={o.value}>{o[lang]}</option>)}
+                    </select>
+                  </label>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <Btn onClick={sendExtra} disabled={extraState === 'sending'}>{extraState === 'sending' ? c.sending : c.extraSave}</Btn>
+                    <button type="button" onClick={() => setExtraState('skipped')} className="font-bold underline underline-offset-4 text-bbq-cream/80">{c.extraSkip}</button>
+                  </div>
+                </div>
+              )}
+              {extraState === 'done' && <p role="status" className="m-0 font-bold text-bbq-yellow">{c.extraThanks}</p>}
               {renderShare()}
             </>
           ) : (
@@ -1616,29 +1724,14 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
                 <label>Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => set('website')(e.target.value)} /></label>
               </div>
               <label className="flex flex-col gap-2">
-                <span className="font-black text-sm tracking-[0.1em] uppercase">{c.lName}</span>
+                <span className="font-black text-sm tracking-[0.1em] uppercase">{c.lEmail}</span>
+                <input className={inputCls} type="email" autoComplete="email" inputMode="email" required placeholder="nome@email.pt" value={form.email} onChange={(e) => set('email')(e.target.value)} />
+              </label>
+              <label className="flex flex-col gap-2">
+                <span className="font-black text-sm tracking-[0.1em] uppercase">{c.lNameOpt}</span>
                 <input className={inputCls} type="text" autoComplete="name" placeholder={c.phName} value={form.name} onChange={(e) => set('name')(e.target.value)} />
               </label>
-              <div className="grid gap-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(15rem, 100%), 1fr))' }}>
-                <label className="flex flex-col gap-2">
-                  <span className="font-black text-sm tracking-[0.1em] uppercase">{c.lEmail}</span>
-                  <input className={inputCls} type="email" autoComplete="email" inputMode="email" placeholder="nome@email.pt" value={form.email} onChange={(e) => set('email')(e.target.value)} />
-                </label>
-                <label className="flex flex-col gap-2">
-                  <span className="font-black text-sm tracking-[0.1em] uppercase">{c.lPhone}</span>
-                  <input className={inputCls} type="tel" autoComplete="tel" inputMode="tel" placeholder="912 345 678" value={form.phone} onChange={(e) => set('phone')(e.target.value)} />
-                </label>
-              </div>
-              <Choice label={c.qSlot} options={opts(SLOTS)} value={form.slot} onChange={set('slot')} />
-              <Choice label={c.qExp} options={opts(LEVELS)} value={form.exp} onChange={set('exp')} />
-              <Choice label={c.qMotive} options={opts(MOTIVES)} value={form.motive} onChange={set('motive')} />
-              <label className="flex flex-col gap-2">
-                <span className="font-black text-sm tracking-[0.1em] uppercase">{c.qSource}</span>
-                <select className={`${inputCls} min-h-[64px] text-lg rounded-none`} value={form.source} onChange={(e) => set('source')(e.target.value)}>
-                  <option value="">{c.pickOne}</option>
-                  {SOURCES.map((o) => <option key={o.value} value={o.value}>{o[lang]}</option>)}
-                </select>
-              </label>
+              <Choice label={c.qSlotOpt} options={opts(SLOTS)} value={form.slot} onChange={set('slot')} />
               <label className="flex gap-3 items-start cursor-pointer leading-normal text-[0.9375rem]">
                 <input type="checkbox" checked={form.consent} onChange={(e) => set('consent')(e.target.checked)} className="w-6 h-6 m-0 flex-none accent-[#f4b41a]" />
                 <span>{c.consentBefore}<a href="mailto:pitmasters@lisbonbbq.pt" className="text-bbq-yellow underline">pitmasters@lisbonbbq.pt</a>{c.consentMid}<a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-bbq-yellow underline">{c.consentLink}</a>{c.consentAfter}</span>
@@ -1657,7 +1750,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
         <div className="md:hidden fixed left-0 right-0 bottom-0 z-40 px-3 pt-2 bg-bbq-black" style={{ paddingBottom: 'calc(8px + env(safe-area-inset-bottom, 0px))' }}>
           <button
             type="button"
-            onClick={() => goForm('sticky')}
+            onClick={() => (nextEdition ? goForm('sticky') : goNotify('sticky'))}
             className="w-full bg-bbq-yellow text-bbq-black hover:bg-bbq-cream border-2 border-bbq-black shadow-hard-sm active:shadow-none font-black uppercase tracking-wider text-sm min-h-[44px] px-4 py-2 transition-colors"
           >
             {ctaLabel}
