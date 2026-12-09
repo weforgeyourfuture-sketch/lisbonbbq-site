@@ -92,7 +92,7 @@ const COPY = {
     stats: [
       ['3 horas', 'ao vivo, em Lisboa'],
       ['Pitmasters', 'da Lisbon BBQ, com anos de brasa e centenas de eventos'],
-      ['Mão na pinça', 'cada técnica é logo posta em prática'],
+      ['Mãos na pinça', 'cada técnica é logo posta em prática'],
       ['Grupo pequeno', 'para acompanhamento personalizado'],
     ],
     beerH2: 'Aprender, com cerveja na mão',
@@ -1151,7 +1151,7 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
         <div className="absolute inset-0 md:hidden" style={{ background: 'linear-gradient(to top, rgba(26,26,26,0.95) 0%, rgba(26,26,26,0.8) 45%, rgba(26,26,26,0.25) 80%, rgba(26,26,26,0.1) 100%)' }} />
         {/* Primeiro ecrã compacto: os dois botões ficam logo a seguir ao título, para
             continuarem à vista com o aviso de cookies aberto (telemóvel e portátil). */}
-        <div className="relative max-w-6xl mx-auto px-5 pb-10 md:pb-12 pt-6 md:pt-10 md:min-h-[36rem] flex flex-col justify-end">
+        <div className="relative max-w-6xl mx-auto px-5 pb-10 md:pb-14 pt-32 md:pt-10 md:min-h-[32rem] flex flex-col justify-end">
           <div className="flex flex-col gap-4 md:gap-5 max-w-[52rem]">
             <div className="max-[379px]:hidden">
               <span className="inline-block bg-bbq-yellow text-bbq-black border-2 border-bbq-black shadow-hard-sm px-3 py-1 font-black text-[10px] tracking-[0.05em] uppercase">{c.heroBadge}</span>
@@ -1165,16 +1165,6 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
                 <p className="m-0 mt-1 font-bold">{c.inviteBody(invite.invitePrice, invite.publicPrice)}</p>
               </div>
             )}
-            {/* Dois caminhos lado a lado: aviso das próximas datas (ou reserva, se houver data aberta) e voucher */}
-            <div className="flex flex-col gap-2">
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch gap-3">
-                {nextEdition
-                  ? <Btn onClick={() => goForm('hero')} className="!text-[0.875rem] sm:!text-base !tracking-normal sm:!tracking-wider !px-4 sm:!px-5 !py-3 !min-h-[52px]">{c.ctaBook}</Btn>
-                  : <Btn onClick={() => goNotify('hero')} className="!text-[0.875rem] sm:!text-base !tracking-normal sm:!tracking-wider !px-4 sm:!px-5 !py-3 !min-h-[52px]">{c.ctaNotify}</Btn>}
-                <Btn variant="dark" onClick={() => openGift('hero')} className="!border-bbq-cream !text-[0.875rem] sm:!text-base !tracking-normal sm:!tracking-wider !px-4 sm:!px-5 !py-3 !min-h-[52px]">{c.ctaGift(c.money(GIFT_PRICE))}</Btn>
-              </div>
-              {!nextEdition && <p className="m-0 text-sm md:text-[0.9375rem] font-bold text-bbq-cream/90 max-w-xl">{c.ctaNotifyNote}</p>}
-            </div>
             <p className="m-0 text-lg md:text-xl leading-snug font-medium max-w-xl">
               {c.heroP}
             </p>
@@ -1348,19 +1338,14 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
         </div>
       </section>
 
-      {/* VOUCHER PARA OFERECER: secção própria, fora das edições esgotadas */}
+      {/* VOUCHER PARA OFERECER: secção própria. À esquerda o que é; à direita um cartão
+          destacado com a giftbox, o preço e o formulário sempre à vista. */}
       <section id="voucher" ref={voucherRef} className="bg-bbq-black text-bbq-cream border-t-4 border-bbq-yellow scroll-mt-24">
-        <div className="max-w-6xl mx-auto px-5 py-20 grid gap-10 items-start" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(20rem, 100%), 1fr))' }}>
-          <div className="flex flex-col gap-6">
+        <div className="max-w-6xl mx-auto px-5 py-20 grid gap-10 lg:gap-14 items-start lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <div className="flex flex-col gap-6 lg:sticky lg:top-28">
             <Eyebrow>{c.voucherEyebrow}</Eyebrow>
             <H2>{c.voucherH2}</H2>
-            <div className="flex gap-6 items-center flex-wrap">
-              <img src={GIFT_IMG} alt={c.giftAlt} width={600} height={625} loading="lazy" className="w-40 sm:w-48 h-auto flex-none" />
-              <div className="flex flex-col gap-3 flex-1 min-w-[14rem]">
-                <p className="m-0 text-2xl leading-tight font-black uppercase tracking-tight text-bbq-yellow">{c.voucherLine(c.money(GIFT_PRICE))}</p>
-                <p className="m-0 text-[1.0625rem] leading-normal font-medium">{c.voucherP}</p>
-              </div>
-            </div>
+            <p className="m-0 text-lg leading-relaxed font-medium">{c.voucherP}</p>
             <div className="flex flex-col gap-3">
               <span className="font-black text-sm tracking-[0.1em] uppercase">{c.voucherInclH}</span>
               <ul className="m-0 p-0 list-none flex flex-col gap-2 text-[1.0625rem] leading-snug">
@@ -1369,42 +1354,46 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
                 ))}
               </ul>
             </div>
-            {!giftOpen && (
-              <div><Btn onClick={() => openGift('voucher_section')}>{c.ctaGift(c.money(GIFT_PRICE))}</Btn></div>
-            )}
             <p className="m-0 text-sm leading-normal text-white/70">{c.voucherHave}</p>
           </div>
 
-          {giftOpen && (
-            <div id="voucher-form" className="flex flex-col gap-6 border-4 border-bbq-cream p-6 scroll-mt-24">
-              {giftReturn === 'cancelada' && !giftDone && (
-                <p role="status" className="m-0 px-4 py-3 border-4 border-bbq-yellow font-bold leading-snug">{c.giftCancelled}</p>
-              )}
-              {giftDone ? (
-                <div role="status" className="bg-bbq-yellow text-bbq-black border-4 border-bbq-cream p-8 flex flex-col gap-3" style={{ boxShadow: '6px 6px 0 0 #d91a2a' }}>
-                  {giftDone.status === 'paid' ? (
-                    <>
-                      <span className="text-3xl font-black uppercase tracking-tight">{c.giftOkTitle(giftDone.firstName)}</span>
-                      <p className="m-0 text-lg leading-normal font-bold">{c.giftOkBody}</p>
-                    </>
-                  ) : (
-                    <p className="m-0 text-lg leading-normal font-bold">{c.giftPending}</p>
-                  )}
+          <div id="voucher-form" className="bg-bbq-cream text-bbq-black border-4 border-bbq-yellow p-6 sm:p-8 flex flex-col gap-6 scroll-mt-24" style={{ boxShadow: '10px 10px 0 0 #d91a2a' }}>
+            <div className="flex gap-5 items-center flex-wrap">
+              <img src={GIFT_IMG} alt={c.giftAlt} width={600} height={625} loading="lazy" className="w-28 sm:w-36 h-auto flex-none" />
+              <div className="flex flex-col gap-2 flex-1 min-w-[12rem]">
+                <span className="self-start bg-bbq-red text-white px-3 py-1 font-black text-xs tracking-[0.1em] uppercase">{c.calGiftTag}</span>
+                <span className="text-2xl sm:text-3xl leading-tight font-black uppercase tracking-tight">{c.voucherLine(c.money(GIFT_PRICE))}</span>
+              </div>
+            </div>
+            {giftReturn === 'cancelada' && !giftDone && (
+              <p role="status" className="m-0 px-4 py-3 border-4 border-bbq-red font-bold leading-snug">{c.giftCancelled}</p>
+            )}
+            {giftDone ? (
+              <div role="status" className="bg-bbq-yellow text-bbq-black border-4 border-bbq-black p-6 flex flex-col gap-3">
+                {giftDone.status === 'paid' ? (
+                  <>
+                    <span className="text-3xl font-black uppercase tracking-tight">{c.giftOkTitle(giftDone.firstName)}</span>
+                    <p className="m-0 text-lg leading-normal font-bold">{c.giftOkBody}</p>
+                  </>
+                ) : (
+                  <p className="m-0 text-lg leading-normal font-bold">{c.giftPending}</p>
+                )}
+              </div>
+            ) : (
+              <form onSubmit={payGift} noValidate className="flex flex-col gap-5">
+                <span className="text-xl leading-tight font-black uppercase tracking-tight">{c.voucherFormH}</span>
+                <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                  <label>Website<input tabIndex={-1} autoComplete="off" value={gift.website} onChange={(e) => setG('website')(e.target.value)} /></label>
                 </div>
-              ) : (
-                <form onSubmit={payGift} noValidate className="flex flex-col gap-6">
-                  <span className="text-2xl leading-tight font-black uppercase tracking-tight">{c.voucherFormH}</span>
-                  <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
-                    <label>Website<input tabIndex={-1} autoComplete="off" value={gift.website} onChange={(e) => setG('website')(e.target.value)} /></label>
-                  </div>
-                  <label className="flex flex-col gap-2">
-                    <span className="font-black text-sm tracking-[0.1em] uppercase">{c.gRecipient}</span>
-                    <input className={inputCls} type="text" placeholder={c.gRecipientPh} value={gift.recipientName} onChange={(e) => setG('recipientName')(e.target.value)} />
-                  </label>
-                  <label className="flex flex-col gap-2">
-                    <span className="font-black text-sm tracking-[0.1em] uppercase">{c.gMessage}</span>
-                    <textarea className={`${inputCls} min-h-[96px] text-lg`} maxLength={300} placeholder={c.gMessagePh} value={gift.message} onChange={(e) => setG('message')(e.target.value)} />
-                  </label>
+                <label className="flex flex-col gap-2">
+                  <span className="font-black text-sm tracking-[0.1em] uppercase">{c.gRecipient}</span>
+                  <input className={inputCls} type="text" placeholder={c.gRecipientPh} value={gift.recipientName} onChange={(e) => setG('recipientName')(e.target.value)} />
+                </label>
+                <label className="flex flex-col gap-2">
+                  <span className="font-black text-sm tracking-[0.1em] uppercase">{c.gMessage}</span>
+                  <textarea className={`${inputCls} min-h-[96px] text-lg`} maxLength={300} placeholder={c.gMessagePh} value={gift.message} onChange={(e) => setG('message')(e.target.value)} />
+                </label>
+                <div className="grid gap-5" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(14rem, 100%), 1fr))' }}>
                   <label className="flex flex-col gap-2">
                     <span className="font-black text-sm tracking-[0.1em] uppercase">{c.gBuyer}</span>
                     <input className={inputCls} type="text" autoComplete="name" placeholder={c.phName} value={gift.buyerName} onChange={(e) => setG('buyerName')(e.target.value)} />
@@ -1413,21 +1402,21 @@ export const WorkshopView: React.FC<{ lang?: Lang }> = ({ lang = 'pt' }) => {
                     <span className="font-black text-sm tracking-[0.1em] uppercase">{c.gBuyerEmail}</span>
                     <input className={inputCls} type="email" autoComplete="email" inputMode="email" placeholder="nome@email.pt" value={gift.buyerEmail} onChange={(e) => setG('buyerEmail')(e.target.value)} />
                   </label>
-                  <label className="flex gap-3 items-start cursor-pointer leading-normal text-[0.9375rem]">
-                    <input type="checkbox" checked={gift.consent} onChange={(e) => setG('consent')(e.target.checked)} className="w-6 h-6 m-0 flex-none accent-[#f4b41a]" />
-                    <span>{c.gConsent}<a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-bbq-yellow underline">{c.consentLink}</a>.</span>
-                  </label>
-                  {giftError && <p role="alert" className="m-0 px-4 py-3 border-4 border-bbq-yellow font-bold leading-snug">{giftError}</p>}
-                  {payStage?.kind === 'gift' ? (
-                    <EmbeddedPay clientSecret={payStage.clientSecret} amount={c.money(payStage.amount)} lang={lang} email={gift.buyerEmail.trim()} labels={payLabels} onChange={() => setPayStage(null)} />
-                  ) : (
-                    <div><Btn type="submit" disabled={giftPaying} style={{ boxShadow: '4px 4px 0 0 #d91a2a' }}>{giftPaying ? c.paying : c.pay(c.money(giftTotal))}</Btn></div>
-                  )}
-                  <p className="m-0 text-sm leading-normal text-white/80">{c.gNote}</p>
-                </form>
-              )}
-            </div>
-          )}
+                </div>
+                <label className="flex gap-3 items-start cursor-pointer leading-normal text-[0.9375rem]">
+                  <input type="checkbox" checked={gift.consent} onChange={(e) => setG('consent')(e.target.checked)} className="w-6 h-6 m-0 flex-none accent-[#d91a2a]" />
+                  <span>{c.gConsent}<a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-bbq-red font-bold underline">{c.consentLink}</a>.</span>
+                </label>
+                {giftError && <p role="alert" className="m-0 px-4 py-3 border-4 border-bbq-red font-bold leading-snug">{giftError}</p>}
+                {payStage?.kind === 'gift' ? (
+                  <div className="bg-bbq-black text-white"><EmbeddedPay clientSecret={payStage.clientSecret} amount={c.money(payStage.amount)} lang={lang} email={gift.buyerEmail.trim()} labels={payLabels} onChange={() => setPayStage(null)} /></div>
+                ) : (
+                  <Btn type="submit" variant="dark" disabled={giftPaying} className="w-full" style={{ boxShadow: '4px 4px 0 0 #d91a2a' }}>{giftPaying ? c.paying : c.pay(c.money(giftTotal))}</Btn>
+                )}
+                <p className="m-0 text-sm leading-normal text-bbq-black/70">{c.gNote}</p>
+              </form>
+            )}
+          </div>
         </div>
       </section>
 
